@@ -1,8 +1,24 @@
 # EMCraft
 
+[English](README.en.md) · [安装与校验](INSTALL.md) · [GitHub Releases](https://github.com/xingxingRealzyx/emcraft-public/releases) · [贡献指南](CONTRIBUTING.md)
+
 [GPL-3.0-only](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md) · [官网](https://pcbcraft.ai/) · [PCBCraft](https://github.com/xingxingRealzyx/pcbcraft-public) · [CircuitCraft](https://github.com/xingxingRealzyx/circuitcraft) · [ArrayCraft](https://github.com/xingxingRealzyx/arraycraft)
 
 EMCraft 是独立的天线仿真应用。macOS 工作台与命令行共用本地求解器，可以离线使用。所有文件保存在用户选定的位置。首次启动自动计算 [2.45 GHz 对称偶极子示例](examples/dipole.emcraft)。
+
+## 从源码计算偶极子
+
+使用 Git、Rust 1.88 或更高版本和平台编译工具，macOS 需 Xcode 命令行工具。本仓库的 `main` 是公开开发主线。首次构建会下载依赖，下面的示例无需访问私有器件库。Apple 芯片 Mac 可按[安装指南](INSTALL.md)使用公开预览包。
+
+```sh
+git clone https://github.com/xingxingRealzyx/emcraft-public.git
+cd emcraft-public
+cargo build --release --locked
+target/release/emcraft solve examples/dipole.emcraft > target/sweep.json
+target/release/emcraft s1p examples/dipole.emcraft > target/dipole.s1p
+```
+
+打开 `target/sweep.json`，`target.s11_db` 在 2,450 MHz 处约为 **−13.37 dB**。101 个频率采样中的最低点在 2,400 MHz，约为 −15.15 dB。此例使用 CPU 求解，PCB 时域场解另需 Metal。
 
 ![EMCraft 桌面工作台](docs/desktop.png)
 
@@ -10,11 +26,11 @@ EMCraft 是独立的天线仿真应用。macOS 工作台与命令行共用本地
 
 ## 当前进展与后续计划
 
-**0.7.0 · 内测**（2026-12-18）。可在 macOS 上用 Metal 对单端口多层 PCB 进行全波仿真，比较反射、阻抗、近场和三维远场，供天线设计与布局筛选使用。自动长度调谐目前仅适用于对称偶极子。
+**0.7.0 · 公开预览**。可在 macOS 上用 Metal 对单端口多层 PCB 进行全波仿真，比较反射、阻抗、近场和三维远场，供天线设计与布局筛选使用。自动长度调谐目前仅适用于对称偶极子。
 
 **实物预测精度尚未通过专业级验收。** [数值验证报告](tests/professional/README.md)记录了六种由本项目建立的 PCB 模型和一组偶极子算例。其中五个 PCB 算例可与 openEMS 独立仿真对照，偶极子使用 NEC2 对照。没有同条件实测数据时，请将这些结果用于数值回归和方案筛选。
 
-## 本快照的数据范围
+## 公开版的数据范围
 
 公开源码包含求解器、工作台、自建示例和数值回归数据。未纳入第三方参考板制造文件、按其重建的工程、数字化实测曲线、相关的仿真和对照报告，也未纳入展示这些内容的设计稿或截图。自建结构的独立数值结果由本项目运行上述工具产生，参见[对照条件和重算方法](tests/professional/README.md#复核)。用户可以在本地导入有权使用的 S1P、S2P 或参考 JSON 文件。
 
@@ -52,7 +68,7 @@ EMCraft 是独立的天线仿真应用。macOS 工作台与命令行共用本地
 
 ## 对称偶极子快速使用
 
-本机可直接打开 `dist/EMCraft.app`。本地构建使用当前 Mac 架构与临时签名，尚未公证。工程后缀为 `.emcraft`，内容为 UTF-8 JSON。文件只保存模型和工况，打开后重新计算。
+从源码构建后可打开 `dist/EMCraft.app`。本地构建使用当前 Mac 架构与临时签名，尚未公证。工程后缀为 `.emcraft`，内容为 UTF-8 JSON。文件只保存模型和工况，打开后重新计算。
 
 1. 在左侧填写总长、半径、参考阻抗、扫频和目标频率。点击顶部名称可改名。按 ⌘R 求解。
 2. 在 S₁₁ 图上单击、拖动或用左右方向键选择频点。右侧读数和上方方向图同步刷新。橙色虚线为 −10 dB 参考线。悬停底部频点数可查看采样最低值与目标频点的粗细网格差。
