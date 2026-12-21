@@ -268,7 +268,7 @@ fn grid_delta(data: &Value, q: &Settings, fine: &[Reading]) -> Result<(Option<f6
             .zip(dip(fine))
             .is_some_and(|((x, _), (y, _))| (x - y).abs() <= tolerance + 1e-9);
         complete = interior
-            && c["coarse_geometry"]["pass"] == true
+            && pcb::Geometry::passed(&c["coarse_geometry"], &c["coarse_discretization"])
             && c["coarse_converged"] == true
             && number(&c["coarse_tail_db"]).is_some_and(|t| t < -40.)
             && rows
@@ -579,7 +579,7 @@ pub fn assess(data: &Value, reference: Option<&[u8]>) -> Result<Value, String> {
     let balance = if q.wire {
         number(&data["target"]["power_error"]).map(|v| 100. * v.abs())
     } else {
-        if data["geometry"]["pass"] != true {
+        if !pcb::Geometry::passed(&data["geometry"], &data["discretization"]) {
             eligible = false;
             notes.push("当前网格几何检查未通过。".into());
         }

@@ -51,7 +51,7 @@ The second command exports single-port complex far fields for use in [ArrayCraft
 | Task | Notes and examples |
 | --- | --- |
 | Specify substrate, copper, mask and stackup | [Board inputs](docs/pcb.md) · [Fabrication model](docs/fabrication.md) |
-| Inspect narrow gaps and lost connections | [Topology](docs/topology.md) · [Local refinement](docs/adaptive.md) |
+| Inspect and refine narrow gaps and lost connections | [Topology](docs/topology.md) · [Local refinement](docs/adaptive.md) |
 | Set a reference plane or compare measurements | [Coax and de-embedding](docs/coax.md) · [RF ports](docs/rf.md) |
 | Review near fields, far fields and convergence | [Fields and units](docs/fields.md) · [Accuracy assessment](docs/precision.md) |
 

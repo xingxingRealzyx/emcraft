@@ -1,7 +1,7 @@
 // Nonuniform Cartesian Yee lattice. Lengths are mm, times ns and H is scaled by eta0.
 mod adaptive;
 mod topology;
-pub(crate) use topology::Topology;
+pub(crate) use topology::{Repair, Topology};
 mod conformal;
 pub(super) mod connectivity;
 use super::stack::{Kind, edges};

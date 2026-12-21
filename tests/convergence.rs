@@ -155,6 +155,19 @@ fn ultra_checks_phase_and_geometry_even_when_db_curves_coincide() {
         compare(&a, b.clone()).unwrap()["convergence"]["passed"],
         true
     );
+    for (section, counter) in [
+        ("geometry", "missing"),
+        ("geometry", "disconnected"),
+        ("geometry", "shared_nodes"),
+        ("geometry", "unresolved_gaps"),
+        ("discretization", "subcell_vias"),
+    ] {
+        let mut inconsistent = b.clone();
+        inconsistent[section][counter] = json!(1);
+        let c = compare(&a, inconsistent).unwrap();
+        assert_eq!(c["convergence"]["passed"], false, "{counter}");
+        assert_eq!(c["convergence"]["geometry_ok"], false);
+    }
     let mut changed = b.clone();
     changed["samples"][2]["s11_re"] = json!(-a["samples"][2]["s11_re"].as_f64().unwrap());
     let c = compare(&a, changed).unwrap();
@@ -170,4 +183,17 @@ fn ultra_checks_phase_and_geometry_even_when_db_curves_coincide() {
     b["geometry"] = json!({"pass":true});
     b["samples"][0]["s11_im"] = Value::Null;
     assert!(compare(&a, b).is_err());
+}
+
+#[test]
+fn explicit_failures_in_legacy_reports_cannot_hide_behind_missing_flags() {
+    let db = [-1., -2., -3., -2., -1.];
+    let mut coarse = sweep("preview", db);
+    let fine = sweep("standard", db);
+    for count in [json!(1), json!("invalid"), Value::Null] {
+        coarse["discretization"]["unresolved_gaps"] = count;
+        let result = compare(&coarse, fine.clone()).unwrap();
+        assert_eq!(result["convergence"]["geometry_ok"], false);
+        assert_eq!(result["convergence"]["passed"], false);
+    }
 }

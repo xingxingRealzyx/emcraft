@@ -55,7 +55,7 @@ impl Precision {
     }
 }
 
-use super::{Grid, convergence};
+use super::{Grid, convergence, mesh::Repair};
 use serde_json::{Value, json};
 use std::path::Path;
 
@@ -86,29 +86,55 @@ impl Grid {
     }
 }
 
+// A change to a bad rasterization can make the field indicator look
+// benign. Reserve in-plane budget for topology first, then use the
+// remaining slots and independent through-stack marks for field error.
 fn next_grid(
     p: &Pcb,
-    old: &Value,
+    repair: &Repair,
+    drive: &[Vec<f64>; 2],
     prior: &Lines,
-    candidates: &Lines,
+    fields: &Lines,
 ) -> Result<(Grid, Lines), String> {
-    // Back off new planes on CFL, budget or topology violations. Never
-    // remove earlier refinement, renumber a physical layer or relax a gate.
+    let guided = !repair.before.clear();
+    if guided && repair.proposed_mm.iter().all(Vec::is_empty) {
+        let mut causes = vec![];
+        if repair.protected_cells != [0; 2] {
+            causes.push("馈电横截面受保护");
+        }
+        if repair.pitch_limited_cells != [0; 2] {
+            causes.push("达到最小插线间距");
+        }
+        if repair.truncated_evidence {
+            causes.push("定位记录已截断");
+        }
+        if causes.is_empty() {
+            causes.push("没有可细分的几何位置");
+        }
+        return Err(causes.join("、"));
+    }
     let mut cause = String::from("没有可加密的场区间");
-    let risk = |geo: &Value| {
-        ["missing", "shared_nodes", "disconnected"].map(|k| geo[k].as_u64().unwrap_or(0))
+    let combined;
+    let candidates: [&[f64]; 3] = if guided {
+        combined = repair.combine(fields);
+        [&combined[0], &combined[1], &fields[2]]
+    } else {
+        [&fields[0], &fields[1], &fields[2]]
     };
-    let before = risk(&old["geometry"]);
     let mut trials = Vec::new();
     for split in [1, 2, 4, 8, 16, 32, 64, 128, 256] {
-        for z in [true, false] {
-            let n: [usize; 3] = std::array::from_fn(|d| {
-                if d == 2 && !z {
-                    0
-                } else {
-                    candidates[d].len().div_ceil(split)
-                }
-            });
+        let [x, y, z] = candidates.map(|v| v.len().div_ceil(split));
+        let mut attempts = vec![[x, y, z], [x, y, 0]];
+        if guided {
+            // If field marks interfere, try the pure repair and then each
+            // damaged axis alone. Never settle for just a field refinement.
+            let [a, b] = repair
+                .proposed_mm
+                .each_ref()
+                .map(|v| v.len().div_ceil(split));
+            attempts.extend([[a, b, z], [a, b, 0], [a, 0, 0], [0, b, 0]]);
+        }
+        for n in attempts {
             if n == [0; 3] || trials.contains(&n) {
                 continue;
             }
@@ -125,18 +151,16 @@ fn next_grid(
                     continue;
                 }
             };
-            let geo = super::Geometry::audit(p, &g);
-            let after = [
-                geo.missing as u64,
-                geo.shared_nodes as u64,
-                geo.disconnected as u64,
-            ];
-            if (0..3).any(|i| after[i] > before[i]) {
-                cause = "新增网格使铜区丢失、误连或断裂风险上升".to_string();
+            if g.axes.each_ref().map(Vec::len) == repair.grid {
+                cause = "未产生新的网格线".to_string();
                 continue;
             }
-            if (0..3).all(|d| g.axes[d].len() as u64 == old["grid"][d].as_u64().unwrap()) {
-                cause = "未产生新的网格线".to_string();
+            if &g.drive_support() != drive {
+                cause = "新增网格会改变馈电横截面".to_string();
+                continue;
+            }
+            if g.risks().worsens(repair.before) {
+                cause = "新增网格使铜区缺失、共享、断裂、未解析间隙或过孔退化增加".to_string();
                 continue;
             }
             return Ok((g, next));
@@ -178,6 +202,7 @@ impl Pcb {
                 return Err("加密后馈电横截面变动，不能比较物理条件不同的两轮解".into());
             }
             eprintln!("EMCRAFT_ADAPTIVE {pass} {}", settings.passes);
+            let repair = grid.repair_plan(&p, settings.refine_pct);
             let mut r = p.solve_grid(grid, 0, true, true)?;
             let retry = if needs_longer_window(&r) {
                 let initial = json!({"steps":r.steps,"tail_db":r.tail_db,"elapsed_s":r.elapsed_s,
@@ -252,7 +277,7 @@ impl Pcb {
             } else if pass == settings.passes {
                 "已达到迭代上限，网格检查尚未通过".to_string()
             } else {
-                match next_grid(&p, &data, &lines, &candidates) {
+                match next_grid(&p, &repair, &drive_support, &lines, &candidates) {
                     Ok(v) => {
                         next = Some(v);
                         "已生成下一轮局部网格".to_string()
@@ -260,6 +285,21 @@ impl Pcb {
                     Err(e) => format!("加密停止，{e}"),
                 }
             };
+            if !repair.before.clear() {
+                let last = passes.last_mut().unwrap();
+                last["geometry_refinement"] = json!(repair);
+                if let Some((g, new_lines)) = &next {
+                    last["geometry_refinement"]["after"] = json!(g.risks());
+                    last["geometry_refinement"]["accepted_mm"] = json!([0, 1].map(|d| {
+                        new_lines[d]
+                            .iter()
+                            .filter(|a| lines[d].binary_search_by(|b| b.total_cmp(a)).is_err())
+                            .collect::<Vec<_>>()
+                    }));
+                } else {
+                    last["geometry_refinement"]["stopped"] = json!(reason);
+                }
+            }
             data["adaptive"] = json!({"passes":passes,"stop_reason":reason,"converged":converged,
                 "delta_s_limit":settings.delta_s,"extra_mm":lines, "drive_support_mm":drive_support});
             crate::assessment::attach(&mut data)?;
@@ -313,3 +353,6 @@ fn replay_full_observation() {
     let output = fs::File::create_new(dst).unwrap();
     serde_json::to_writer(output, &full).unwrap();
 }
+
+#[cfg(test)]
+mod tests;

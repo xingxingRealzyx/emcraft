@@ -1,0 +1,21 @@
+{
+  "format": "emcraft/1",
+  "model": "pcb_fdtd",
+  "name": "Oblique slot",
+  "substrate": {"width_mm": 16, "height_mm": 16, "thickness_mm": 1, "reference_depth_mm": 1, "er": 4.2, "loss_tangent": 0.02},
+  "top_mm": [],
+  "bottom_mm": [],
+  "shorts_mm": [],
+  "layers": [{"name": "Patch", "depth_mm": 0, "polygons": [{"outer": [[3.5, 2.5], [12.5, 2.5], [12.5, 13.5], [3.5, 13.5]], "holes": [[[6, 3.85], [11, 4.85], [11, 5.02], [6, 4.0200000000000005]]]}]}, {"name": "Shield", "depth_mm": 0.4, "polygons": [{"outer": [[0.25, 0.25], [15.75, 0.25], [15.75, 15.75], [0.25, 15.75]], "holes": [[[1.75, 1.75], [14.25, 1.75], [14.25, 14.25], [1.75, 14.25]]]}]}, {"name": "GND", "depth_mm": 1, "polygons": [{"outer": [[0, 0], [16, 0], [16, 16], [0, 16]]}]}],
+  "vias_mm": [[1, 1, 0.8, 0.4, 1], [1, 15, 0.8, 0.4, 1], [15, 1, 0.8, 0.4, 1], [15, 15, 0.8, 0.4, 1]],
+  "environment": [{"name": "盖板", "kind": "dielectric", "bounds_mm": [0, 0, 0.5, 16, 16, 1.5], "er": 2.8, "loss_tangent": 0.01}, {"name": "侧夹", "kind": "pec", "bounds_mm": [0, 0, 0, 1, 16, 0.5], "er": 1, "loss_tangent": 0}],
+  "port_mm": [6, 8],
+  "port_width_mm": 0.8,
+  "mesh": "preview",
+  "z0_ohm": 50,
+  "start_mhz": 6000,
+  "stop_mhz": 10000,
+  "points": 81,
+  "target_mhz": 8000,
+  "precision": {"passes": 3, "refine_pct": 6}
+}

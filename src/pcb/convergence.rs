@@ -150,13 +150,16 @@ pub(super) fn compare_pair(
         }
     }
     let has_complex = complex_count == p.points;
-    let geometry_ok = match (
-        coarse["geometry"]["pass"].as_bool(),
-        fine["geometry"]["pass"].as_bool(),
-    ) {
-        (None, None) => None,
-        (a, b) => Some(a == Some(true) && b == Some(true)),
-    };
+    let reports = [coarse, &fine];
+    let legacy = reports.iter().all(|r| {
+        r["geometry"].is_null()
+            && super::Geometry::counts_clear(&r["geometry"], &r["discretization"])
+    });
+    let geometry_ok = (!legacy).then(|| {
+        reports
+            .iter()
+            .all(|r| super::Geometry::passed(&r["geometry"], &r["discretization"]))
+    });
     let limit_complex = p.precision.as_ref().map_or(0.05, |v| v.delta_s);
     let phase_ok = !has_complex || max_complex_delta <= limit_complex;
     let temporal_ok = a.converged && b.converged && a.tail_db < TAIL_DB && b.tail_db < TAIL_DB;
@@ -197,6 +200,7 @@ pub(super) fn compare_pair(
                     "tail_db",
                     "converged",
                     "geometry",
+                    "discretization",
                 ] {
                     obs[k] = data[k].clone();
                 }

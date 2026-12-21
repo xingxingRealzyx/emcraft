@@ -16,6 +16,27 @@ pub struct Geometry {
     pub pass: bool,
 }
 impl Geometry {
+    // Archived reports may have only a pass flag. Never accept a positive
+    // summary contradicted by an explicit error counter or a malformed count.
+    pub(crate) fn passed(geometry: &serde_json::Value, mesh: &serde_json::Value) -> bool {
+        geometry["pass"] == true && Self::counts_clear(geometry, mesh)
+    }
+
+    pub(super) fn counts_clear(geometry: &serde_json::Value, mesh: &serde_json::Value) -> bool {
+        [
+            "missing",
+            "disconnected",
+            "shared_nodes",
+            "unresolved_gaps",
+            "subcell_vias",
+        ]
+        .iter()
+        .all(|key| geometry.get(key).is_none_or(|v| v.as_u64() == Some(0)))
+            && ["unresolved_gaps", "subcell_vias"]
+                .iter()
+                .all(|key| mesh.get(key).is_none_or(|v| v.as_u64() == Some(0)))
+    }
+
     pub(super) fn audit(p: &Pcb, g: &Grid) -> Self {
         let mut total = 0.;
         let mut sum = 0.;
@@ -56,22 +77,15 @@ impl Geometry {
                 }
             }
         }
-        let mut counts = [0; 3];
-        for layer in &g.connectivity {
-            for (n, add) in counts.iter_mut().zip(layer.counts()) {
-                *n += add;
-            }
-        }
-        let [missing, shared_nodes, disconnected] = counts;
-        let unresolved_gaps = g.diagnostics.unresolved_gaps;
+        let risk = g.risks();
         Self {
             max_edge_error_mm: worst,
             rms_edge_error_mm: (sum / total.max(1e-30)).sqrt(),
-            missing,
-            shared_nodes,
-            disconnected,
-            unresolved_gaps,
-            pass: counts == [0; 3] && unresolved_gaps == 0 && g.diagnostics.subcell_vias == 0,
+            missing: risk.missing,
+            shared_nodes: risk.shared_nodes,
+            disconnected: risk.disconnected,
+            unresolved_gaps: risk.unresolved_gaps,
+            pass: risk.clear(),
         }
     }
 }

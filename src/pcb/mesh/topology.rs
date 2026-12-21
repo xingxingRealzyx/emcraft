@@ -1,5 +1,7 @@
-//! Local evidence for the existing geometry gates. Never decides pass/fail.
+//! Local evidence guides refinement. Only complete counts decide pass/fail.
+mod repair;
 use super::connectivity::LayerAudit;
+pub(crate) use repair::Repair;
 use serde::Serialize;
 use std::collections::BTreeMap;
 
