@@ -1,0 +1,1 @@
+{"format":"emcraft/1","name":"平面倒 F · 短接柱","model":"pcb_fdtd","substrate":{"width_mm":16,"height_mm":16,"thickness_mm":1.0,"reference_depth_mm":1.0,"er":4.2,"loss_tangent":0.02},"top_mm":[[3,4,13,12]],"bottom_mm":[[0,0,16,16]],"shorts_mm":[[3.5,8,0.6]],"port_mm":[6,8],"mesh":"fine","z0_ohm":50,"start_mhz":6000,"stop_mhz":10000,"points":81,"target_mhz":8000,"port_width_mm":0.6}

@@ -1,0 +1,17 @@
+{
+  "engine": "cpu",
+  "openEMS": "0.37.0",
+  "CSXCAD": "0.8.0",
+  "grid": [
+    150,
+    121,
+    72
+  ],
+  "slot_mm": [
+    5.97,
+    6.0,
+    6.03
+  ],
+  "divisions": 2,
+  "sha256": "a9407076b9b7dc2697faedcabea47de14d660fd8859a0ad3b6e3aa02d89ae216"
+}

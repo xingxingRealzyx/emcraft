@@ -1,0 +1,19 @@
+{
+  "format": "emcraft/1",
+  "name": "矩形贴片 · 介质敏感性示例",
+  "model": "pcb_fdtd",
+  "substrate": {
+    "width_mm": 16, "height_mm": 16, "thickness_mm": 1.0,
+    "reference_depth_mm": 1.0, "er": 4.2, "loss_tangent": 0.02
+  },
+  "top_mm": [[3.5,2.5,12.5,13.5]],
+  "bottom_mm": [[0,0,16,16]],
+  "shorts_mm": [],
+  "port_mm": [6,8],
+  "mesh": "preview",
+  "z0_ohm": 50,
+  "start_mhz": 6000,
+  "stop_mhz": 10000,
+  "points": 81,
+  "target_mhz": 8000
+}

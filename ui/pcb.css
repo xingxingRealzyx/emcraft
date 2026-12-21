@@ -1,0 +1,190 @@
+body:not(.pcb) .pcb-only, .pcb .wire-only {display:none!important}
+.model-switch {flex:none;display:grid;padding:10px var(--pad) 8px;border-bottom:1px solid var(--line)}
+.selector {display:grid;grid-auto-columns:1fr;grid-auto-flow:column;align-items:center;border-radius:7px;
+  background:var(--bg);border:1px solid var(--line);padding:2px;gap:2px}
+.selector button {height:calc(var(--row) - 8px);color:var(--sub);padding:0 10px;border-radius:5px}
+.selector button[aria-pressed=true] {color:var(--accent);background:var(--panel);box-shadow:0 0 0 1px var(--blue-border)}
+main .selector button {font-size:13px;height:25px}
+.layer-picker {margin-left:auto;position:relative;min-width:124px;width:19%;max-width:157px}
+.layer-picker i {position:absolute;left:10px;top:10px;width:11px;height:11px;border-radius:2px;pointer-events:none}
+#copper-layer {height:31px;width:100%;padding-left:26px;font-size:13px;text-overflow:ellipsis}
+.response .selector {margin-left:clamp(0px,calc(20vw - 225px),50px)}
+#pcb-badge {background:var(--soft);color:var(--accent);font-size:13px;font-weight:500;padding:4px 12px;
+  border-radius:5px;margin-left:12px;white-space:nowrap}
+#pcb-badge.changed {background:var(--caution);color:var(--warn)}
+#size {float:right;color:var(--sub);font-size:12px;font-weight:400}
+.pcb .controls section {gap:8px;padding:12px 0}
+.pcb .controls label span, .pcb .controls select {width:60%;height:32px;white-space:nowrap}
+.pcb .controls label span {gap:2px}
+select {min-width:0;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font:13px -apple-system,"PingFang SC",sans-serif;cursor:pointer}
+select:focus-visible {outline:2px solid var(--accent)}
+#stack-open {background:var(--bg);border:1px solid var(--line);height:34px}
+#stack-open:hover:not(:disabled) {border-color:var(--accent)}
+#stack-open small {margin-left:auto;color:var(--sub);font-weight:400;font-size:13px}
+#stack-open::after {content:'';width:6px;height:6px;transform:rotate(45deg);border:solid var(--sub);border-width:1.5px 1.5px 0 0;margin:0 7px}
+#stack-open .icon {color:var(--accent)}
+.pcb label span:has(input:read-only) {background:var(--bg);border-color:var(--line)}
+#converge {height:33px}
+#pcb-restore {height:22px;font-size:13px;color:var(--sub);font-weight:400}
+#pcb-restore .icon {width:18px}
+#board {background:var(--bg)}
+#stop {background:var(--danger);color:var(--panel)}
+#stop .icon {color:inherit}
+.pcb .controls h3 {margin-bottom:2px}
+#stop:hover {background:var(--danger)}
+.pcb .values {grid-template-rows:.86fr repeat(5,1fr)}
+.pcb .values>div {gap:6px}
+.pcb .values #sim {color:var(--accent)}
+.pcb .values.comparing #m-value {color:var(--compare)}
+.pcb .values output.compact {font-size:14px}
+.pcb .values output:empty::before {content:"—";color:var(--muted)}
+.legend #measured,.legend #coarse-label {display:flex;gap:9px;align-items:center}
+#measured::before {content:'';height:2px;width:24px;margin-left:12px;background:var(--compare)}
+#coarse-label::before {content:'';width:24px;margin-left:12px;border-top:2px dashed var(--good)}
+#mesh-summary {border-radius:6px;align-self:center;padding:8px 10px;background:var(--soft);color:var(--accent);
+  font:600 13px -apple-system,"PingFang SC",sans-serif;white-space:normal}
+#mesh-summary::before {content:"✓";display:inline-grid;place-items:center;background:var(--primary);
+  color:white;margin-right:8px;border-radius:50%;font-size:11px;height:14px;width:14px}
+#mesh-summary.warn {background:var(--caution)}
+#mesh-summary.warn::before {content:"!";background:var(--warn);color:var(--panel)}
+#mesh-values .warn {color:var(--warn)}
+#mesh-values small {font-size:12px}
+#mesh-values>div>span {display:flex;align-items:center;justify-content:space-between}
+#temporal,#mesh-pair {font:600 15px -apple-system,"PingFang SC",sans-serif}
+#temporal {color:var(--accent)}
+.response {position:relative}
+#pending-pcb {position:absolute;inset:var(--head) 0 0;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;background:var(--panel);gap:13px;padding:12px 38px;text-align:center}
+#progress {width:min(388px,70%);accent-color:var(--accent);margin-bottom:9px}
+#progress-message {font-size:15px;line-height:1.6;font-weight:500;max-width:95%;overflow-wrap:anywhere}
+#elapsed {color:var(--sub);line-height:1.5}
+#solver-name,#version {flex:none}
+#detail {overflow:hidden;text-overflow:ellipsis}
+#settle {flex:none;height:22px;border:1px solid var(--warn);background:var(--caution);color:var(--warn);
+  font-size:12px;font-weight:600;gap:6px;padding:0 9px}
+#settle:hover:not(:disabled) {background:var(--caution);border-color:var(--warn)}
+#settle .icon {color:inherit;width:18px;height:18px}
+#settle-note {flex:none}
+footer:has(#settle:not([hidden])) #state {flex:none;max-width:36vw}
+@media (max-height:899px) {
+  .pcb .controls section {gap:6px;padding:10px 0}
+  .pcb .controls label span,.pcb .controls select {height:30px}
+  .model-switch {padding-block:8px}
+}
+@media (max-height:820px) {
+  .pcb .controls section {gap:5px;padding:7px 0}
+  .pcb .controls label span,.pcb .controls select,#stack-open,#converge {height:28px}
+  .pcb .values>div {gap:3px}
+  #point-values output:not(#frequency), #mesh-values output:has(small) {font-size:16px}
+  #point-values output.compact:not(#frequency) {font-size:13px}
+  .model-switch {padding-block:6px}
+}
+@media (max-width:1150px) {
+  footer:has(#settle:not([hidden])) #detail span {display:none}
+  main .selector button {font-size:12px;padding:0 8px}
+  #pcb-badge {overflow:hidden;text-overflow:ellipsis;margin-left:0;padding:4px 7px;font-size:12px}
+  .legend {gap:6px;font-size:12px}
+  .legend i,#measured::before {margin-left:5px}
+  footer {gap:9px}
+}
+@media (max-width:1210px) {
+  .pcb main h2 {gap:6px;font-size:14px;white-space:nowrap}
+  #mesh-values small {font-size:11px;margin-left:4px}
+  #mesh-summary {font-size:12px;padding:6px}
+}
+@media (max-height:743px) {
+  .pcb .controls section {gap:4px;padding:5px 0}
+  .pcb .controls label span,.pcb .controls select,#stack-open,#converge {height:26px}
+  .pcb .controls h3 {margin-bottom:0}
+  .pcb .controls, .pcb .controls input, .pcb .controls select {font-size:13px}
+}
+#stack,#diagnostics {padding:0;width:min(740px,94vw);max-height:94vh;color:var(--ink);border:1px solid var(--line);
+  border-radius:12px;box-shadow:0 12px 36px var(--shadow)}
+#stack::backdrop,#diagnostics::backdrop {background:var(--backdrop)}
+#stack-form {display:flex;flex-flow:column;max-height:calc(94vh - 2px)}
+.stack-header,.stack-footer,#stack-details,#stack h3,.environment-actions {display:flex;align-items:center;gap:12px}
+.stack-header,.stack-footer {padding:14px 26px;flex:none}
+.stack-header {border-bottom:1px solid var(--line)}
+#stack-title,#diagnostics-title {font-size:18px;height:32px;border:none;padding:0}
+#stack-close,#diagnostics-close {padding:0 4px;margin-left:auto;height:30px}
+.stack-footer {border-top:1px solid var(--line)}
+#stack-error {flex:1;overflow-wrap:anywhere;color:var(--danger);max-height:65px;overflow:auto;font-size:13px}
+#stack-cancel {background:var(--bg);border:1px solid var(--line);width:84px}
+#stack-apply {margin:0}
+.stack-scroll {padding:20px 26px;overflow:auto;max-height:calc(94vh - 132px)}
+#stack h3 {font-size:15px;line-height:24px;margin-bottom:12px}
+#stack h3 small {margin-left:auto;font-weight:400;color:var(--sub)}
+#stack table {width:100%;border-spacing:0;table-layout:fixed}
+#stack td,#stack th {padding:0 16px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:36px}
+#stack td {border-bottom:1px solid var(--line)}
+#stack th {font-size:13px;font-weight:400;color:var(--sub);background:var(--bg)}
+#stack th:first-child {width:40%}
+#stack th:last-child {width:16%}
+#stack td:nth-child(2) {font:14px var(--mono);user-select:text;-webkit-user-select:text}
+#stack td:nth-child(3),#stack-details,#stack p {color:var(--sub);font-size:13px}
+#stack td i {display:inline-block;height:12px;width:12px;border-radius:2px;margin-right:10px}
+#stack td button {height:30px;padding:0 6px;color:var(--accent);margin-left:-6px}
+#stack-details {margin:12px 0 24px;justify-content:space-between;flex-wrap:wrap;overflow-wrap:anywhere}
+#stack h3 button {height:30px;border:1px solid var(--line);font-size:13px;color:var(--accent)}
+#stack h3 .icon {color:inherit;width:16px}
+#add-dielectric {margin-left:auto}
+#environments {display:grid;gap:12px}
+#environments:empty::before {content:"当前环境为空气";font-size:13px;color:var(--sub);padding:16px;
+  background:var(--bg);text-align:center;border-radius:6px}
+.environment {border-radius:7px;border:1px solid var(--line);background:var(--bg);
+  padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 36px}
+.environment-actions {grid-column:1/-1}
+.environment input,.environment select {height:30px;background:var(--panel);border:1px solid var(--line);padding:0 10px;border-radius:5px}
+.environment input:focus {border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
+.environment label {display:grid;grid-template-columns:58px 1fr;font-size:13px}
+.environment-actions input {width:42%;font-family:inherit}
+.environment-actions select {width:124px}
+.environment-actions button {height:30px;margin-left:auto;color:var(--danger);padding:0 5px}
+
+#diagnostics-open {margin-left:auto;background:var(--bg);height:30px;padding:0 9px;border:1px solid var(--line);
+  gap:6px;color:var(--accent);font-size:13px}
+#diagnostics-open:hover:not(:disabled) {border-color:var(--accent)}
+#diagnostics-open .icon {width:18px;color:inherit}
+#diagnostics {width:min(744px,94vw)}
+.diagnostics-body {padding:18px 26px;max-height:calc(94vh - 64px);overflow:auto}
+#diagnostics-banner {display:flex;align-items:center;gap:10px;height:38px;padding:0 14px;
+  border-radius:6px;background:var(--soft);color:var(--accent);margin-bottom:18px}
+#diagnostics-banner::before {content:"✓";display:inline-grid;place-items:center;background:var(--primary);
+  color:white;border-radius:50%;width:14px;height:14px;font:600 11px -apple-system,sans-serif}
+#diagnostics-banner.warn {background:var(--caution);color:var(--warn)}
+#diagnostics-banner.warn::before {content:"!";background:var(--warn);color:var(--panel)}
+#diagnostics-banner.single {background:var(--bg);color:var(--sub)}
+#diagnostics-banner.single::before {content:"i";background:var(--sub);color:var(--panel)}
+#diagnostics-time {font-size:13px;margin-left:auto}
+#diagnostics-table {table-layout:fixed;width:100%;border-spacing:0;margin-bottom:16px;user-select:text;-webkit-user-select:text}
+#diagnostics-table td,#diagnostics-table th {font-weight:400;padding:0 16px;height:33px;text-align:right}
+#diagnostics-table th:first-child {text-align:left;width:36%}
+#diagnostics-table thead th {background:var(--bg);height:38px;font-weight:500}
+#diagnostics-table thead th:first-child {color:var(--sub);font-size:13px}
+#diagnostics-table tbody :is(td,th) {border-bottom:1px solid var(--line)}
+#diagnostics-table td {font:14px var(--mono)}
+#diagnostics-table [data-metric=slot_edges] td {font-weight:600;color:var(--accent)}
+#diagnostics-table :is([data-metric=reopened_gaps],[data-metric=compensated_edges]) {color:var(--sub)}
+#diagnostics-table :is([data-metric=reopened_gaps],[data-metric=compensated_edges]) th {font-size:13px}
+#diagnostics-table :is([data-metric=reopened_gaps],[data-metric=compensated_edges]) th::before {content:'';display:inline-block;
+  width:8px;height:8px;border:solid var(--muted);border-width:0 0 1px 1px;margin:0 8px 3px 4px}
+#diagnostics-table .unresolved {font-weight:600;color:var(--warn)}
+#diagnostics-coarse::before,#diagnostics-fine::before {content:'';display:inline-block;width:21px;
+  vertical-align:middle;margin-right:9px;border-top:2px solid var(--accent)}
+#diagnostics-coarse::before {border-top:2px dashed var(--good)}
+#diagnostics p {margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--sub)}
+#diagnostics p strong {color:var(--ink);font-weight:600}
+#diagnostics #diagnostics-missing {font-size:12px}
+@media(max-width:1210px) {
+  #diagnostics-open {padding:0 6px;font-size:12px;gap:4px;height:27px}
+  #diagnostics-open .icon {width:16px}
+}
+
+@media(max-height:800px) {
+  .diagnostics-body {padding-block:12px}
+  #diagnostics-table td,#diagnostics-table th {height:28px}
+  #diagnostics-banner,#diagnostics-table {margin-bottom:10px}
+  #diagnostics-banner {height:32px}
+  #diagnostics p {margin-top:4px}
+}

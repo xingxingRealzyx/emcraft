@@ -1,0 +1,72 @@
+{
+  "input": "slot.emcraft",
+  "sha256": "bc4b0639a942746121292682af90a2a504f04b63cb6867cc48b59447fecd86ca",
+  "xml_sha256": "e3c0a1b291c5f26484e72747b949fde91f7eab6380b6ab655c176d5eed021aac",
+  "voltage_tail_db": -58.23703186697233,
+  "openEMS": "0.37.0",
+  "CSXCAD": "0.8.0",
+  "cpu_threads": 6,
+  "grid": [
+    154,
+    157,
+    55
+  ],
+  "min_step_mm": [
+    0.13999999999999968,
+    0.14285714285714235,
+    0.125
+  ],
+  "nf2ff_start_mm": [
+    -9.947413483569687,
+    -11.020275521653668,
+    -11.482587211093323
+  ],
+  "nf2ff_stop_mm": [
+    25.947413483569697,
+    27.02027552165366,
+    10.482587211093323
+  ],
+  "target_mhz": 8000,
+  "s11_db": -0.5823748635605213,
+  "min_mhz": 8400.0,
+  "min_db": -2.7962298642818793,
+  "z0_ohm": 50,
+  "r_ohm": 2.6410983514605166,
+  "x_ohm": 37.921217944380246,
+  "steps": 16016,
+  "dt_s": 2.791809556590016e-13,
+  "step_limit": 45000,
+  "hit_step_limit": false,
+  "topology": {
+    "pec_edges": 33479,
+    "z_edges": 0,
+    "edge_mismatches": 0,
+    "feed_nodes": 5
+  },
+  "width_average_vs_center": {
+    "max_voltage_relative_delta": 0.07230044492965515,
+    "max_abs_delta_gamma": 0.038192095691323036,
+    "max_s11_delta_db": 0.04093609571262963,
+    "target_s11_delta_db": 0.01645554006643176
+  },
+  "directivity_dbi": 5.253337646348342,
+  "gain_dbi": 1.3014925929064534,
+  "realized_gain_dbi": -7.712258281126872,
+  "radiation_efficiency": 0.40254598065830643,
+  "total_efficiency": 0.050517332162843806,
+  "peak_theta_deg": 30,
+  "peak_phi_deg": 125,
+  "flux_faces_w": [
+    0.006144784236541931,
+    0.0036078042980878405,
+    0.0038543953645360338,
+    0.007639649192045409,
+    0.00545198198990679,
+    0.023818716854723556
+  ],
+  "forward_w": 1.0,
+  "accepted_w": 0.12549456357812822,
+  "radiated_w": 0.050517332162843806,
+  "sphere_integral_w": 0.05053144927244534,
+  "sphere_minus_flux_fraction": 0.0002794508141490404
+}

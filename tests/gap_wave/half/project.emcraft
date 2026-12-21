@@ -1,0 +1,16 @@
+{
+  "format": "emcraft/1", "model": "pcb_fdtd",
+  "name": "双贴片窄缝耦合 · 30 μm",
+  "substrate": {"width_mm": 12, "height_mm": 10, "thickness_mm": 0.6,
+    "reference_depth_mm": 0.6, "er": 3.3, "loss_tangent": 0.012},
+  "top_mm": [], "bottom_mm": [[0,0,12,10]], "shorts_mm": [],
+  "layers": [
+    {"name":"Radiator", "depth_mm": 0, "polygons":[
+      {"outer":[[1,1],[5.985,1],[5.985,9],[1,9]]},
+      {"outer":[[6.015,1],[11,1],[11,9],[6.015,9]]}
+    ]}
+  ],
+  "port_mm": [3,3], "port_width_mm": 0,
+  "mesh": "standard", "z0_ohm": 50,
+  "start_mhz": 7000, "stop_mhz": 14000, "target_mhz": 10000, "points": 141
+}

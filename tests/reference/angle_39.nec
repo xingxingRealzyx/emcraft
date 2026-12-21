@@ -1,0 +1,10 @@
+CM Free-space PEC dipole, 58.4 mm long, 0.25 mm radius
+CE
+GW 1 39 0 0 -0.0292 0 0 0.0292 0.00025
+GE 0
+EK 0
+FR 0 1 0 0 2450 0
+EX 0 1 20 0 1 0
+PT -1
+RP 0 181 1 1000 0 0 1 0 0
+EN

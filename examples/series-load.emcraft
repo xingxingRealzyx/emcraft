@@ -1,0 +1,26 @@
+{
+  "format": "emcraft/1",
+  "name": "分段贴片 · 同轴馈线与串联负载",
+  "model": "pcb_fdtd",
+  "substrate": {
+    "width_mm": 16, "height_mm": 16, "thickness_mm": 1,
+    "reference_depth_mm": 1, "er": 4.2, "loss_tangent": 0.02
+  },
+  "top_mm": [[3.5,2.5,8,13.5],[9,2.5,12.5,13.5]],
+  "bottom_mm": [[0,0,16,16]],
+  "shorts_mm": [],
+  "port_mm": [6,8],
+  "port_width_mm": 0.8,
+  "components": [
+    {
+      "name":"Z1", "depth_mm":0, "a_mm":[7.5,8], "b_mm":[9.5,8],
+      "r_ohm":10, "l_nh":0.5, "c_pf":0.8
+    }
+  ],
+  "coax": {
+    "length_mm":100, "inner_diameter_mm":0.5, "shield_inner_diameter_mm":1.674,
+    "er":2.1, "loss_db_per_m":1, "deembed_mm":40
+  },
+  "mesh":"preview",
+  "z0_ohm":50, "start_mhz":6000, "stop_mhz":10000, "points":81, "target_mhz":8025
+}

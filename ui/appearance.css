@@ -1,0 +1,221 @@
+/* Suite surfaces and status colors match PCBCraft frontend/src/workbench.css.
+   Model, copper and physical field palettes remain independent of chrome. */
+:root {
+  color-scheme: light;
+  --ink: #17243a;
+  --text: #45556e;
+  --muted: #5e6f87;
+  --panel: #fff;
+  --bg: #f3f6fa;
+  --line: #dde4ee;
+  --blue: #315bd8;
+  --selection: #eaf0ff;
+  --good: #007c67;
+  --warn: #ab5708;
+  --danger: #bd3545;
+  --primary: #345ede;
+  --hover: color-mix(in srgb, var(--blue) 7%, var(--panel));
+  color: var(--text);
+  background: var(--bg);
+  accent-color: var(--primary);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #ecf2fd;
+  --text: #c1cee2;
+  --muted: #9aacc6;
+  --line: #354359;
+  --blue: #91b4ff;
+  --selection: #243b63;
+  --bg: #101927;
+  --panel: #192537;
+  --good: #62dcc0;
+  --warn: #ffca80;
+  --danger: #ff929b;
+  --primary: #3863df;
+}
+:where(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+#appearanceOpen,
+#appearanceClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  min-width: 32px;
+  flex: 0 0 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  padding: 0;
+  color: var(--ink);
+}
+#appearanceOpen:hover,
+#appearanceClose:hover {
+  color: var(--blue);
+  background: var(--selection);
+  border-color: var(--line);
+}
+#appearanceOpen svg,
+#appearanceClose svg {
+  width: 18px;
+  height: 18px;
+}
+#appearanceDialog {
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px #08142938;
+  width: min(440px, 94vw);
+  max-height: 94vh;
+  overflow: auto;
+  margin: auto;
+  padding: 0;
+  font:
+    500 13px/1.45 Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+}
+#appearanceDialog::backdrop {
+  background: #0b172c66;
+}
+#appearanceDialog button {
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+#appearanceDialog button:focus-visible,
+#appearanceOpen:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.appearance-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px 11px 20px;
+  border-bottom: 1px solid var(--line);
+}
+#appearanceTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+.appearance-content {
+  padding: 17px 20px 20px;
+}
+#appearanceTheme,
+#appearanceLanguage {
+  font-weight: 600;
+}
+.appearance-cards,
+.appearance-languages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 9px 0 19px;
+}
+#appearanceDialog .appearance-content button {
+  position: relative;
+  display: block;
+  padding: 9px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  height: auto;
+  min-height: 0;
+  text-align: left;
+}
+#appearanceDialog .appearance-content button:hover {
+  background: var(--hover);
+}
+#appearanceDialog .appearance-content button[aria-pressed='true'] {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--selection);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+#appearanceDialog .appearance-cards b {
+  font-size: 13px;
+  font-weight: 600;
+}
+#appearanceDialog .appearance-cards svg {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  right: 10px;
+  bottom: 11px;
+}
+#appearanceDialog .appearance-cards [aria-pressed='false'] svg {
+  display: none;
+}
+#appearanceDialog .appearance-mini {
+  display: grid;
+  width: 100%;
+  height: 69px;
+  grid-template-columns: 22% 1fr 23%;
+  grid-template-rows: 17% 1fr;
+  gap: 4px;
+  background: #d8e0ee;
+  border-radius: 5px;
+  padding: 5px;
+  margin-bottom: 7px;
+}
+.appearance-mini::before {
+  content: '';
+  grid-column: 1/-1;
+  background: linear-gradient(90deg, #426ce3 0% 16%, white 16%);
+  border-radius: 2px;
+}
+#appearanceDialog .appearance-mini i {
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: white;
+  border-radius: 2px;
+}
+#appearanceDialog .appearance-mini i:nth-child(2) {
+  background:
+    radial-gradient(#61708f 0.6px, transparent 1px) 0 0 / 7px 7px,
+    #1c2e4b;
+}
+#appearanceDialog [data-appearance-theme='dark'] .appearance-mini {
+  background: #101b32;
+}
+#appearanceDialog [data-appearance-theme='dark'] i:not(:nth-child(2)),
+#appearanceDialog [data-appearance-theme='system'] i:last-child {
+  background: #344968;
+}
+[data-appearance-theme='dark'] .appearance-mini::before {
+  background: linear-gradient(90deg, #426ce3 0% 16%, #294267 16%);
+}
+#appearanceDialog [data-appearance-theme='system'] .appearance-mini {
+  background: linear-gradient(105deg, #d8e0ee 50%, #101b32 50%);
+}
+.appearance-languages {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 3px;
+  border-radius: 7px;
+  margin-bottom: 10px;
+}
+#appearanceDialog .appearance-languages button {
+  text-align: center;
+  background: transparent;
+  border-color: transparent;
+  padding: 5px;
+  border-radius: 5px;
+}
+#appearanceNote {
+  font-size: 12px;
+  color: var(--muted);
+}

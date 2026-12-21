@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>EMCraft</title>
+  <script src="appearance.js"></script>
+  <script defer src="en.js"></script>
+  <script defer src="i18n.js"></script>
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="pcb.css">
+  <script defer src="pcb.js"></script>
+  <link rel="stylesheet" href="feed.css">
+  <link rel="stylesheet" href="fields.css">
+  <link rel="stylesheet" href="precision.css">
+  <link rel="stylesheet" href="appearance.css">
+  <script defer src="feed.js"></script>
+  <script defer src="stack.js"></script>
+  <script defer src="pattern.js"></script>
+  <script defer src="sweep.js"></script>
+  <script defer src="fields.js"></script>
+  <script defer src="precision.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wordmark"><img src="mark.svg" alt="">EMCraft</div>
+    <input id="name" title="修改工程名称" aria-label="工程名称" maxlength="90" autocomplete="off" spellcheck="false">
+    <nav aria-label="工程">
+      <button data-command="new" title="新建工程 ⌘N" data-icon="add">新建</button>
+      <button data-command="open" title="打开工程 ⌘O" data-icon="folder">打开</button>
+      <button data-command="save" title="保存工程 ⌘S" data-icon="save">保存</button>
+      <span class="divider"></span>
+      <button type="button" id="appearanceOpen" aria-haspopup="dialog"></button>
+      <button data-command="export" id="export" title="导出 Touchstone 单端口数据 ⌘E" data-icon="export" disabled>导出 .s1p</button>
+      <button class="pcb-only" id="fields" data-command="fields" data-icon="wave"
+        title="求解全频 S₁₁ 和目标频点的三维远场、近场与表面电流">电磁场分析</button>
+      <button data-command="solve" class="primary" title="运行仿真 ⌘R" data-icon="run">运行仿真</button>
+      <button id="stop" hidden class="primary" title="取消本次 PCB 全波求解" data-icon="stop">停止求解</button>
+    </nav>
+  </header>
+  <aside>
+    <div class="model-switch">
+      <div class="selector" role="group" aria-label="天线模型">
+        <button id="switch-dipole" data-command="dipole" aria-pressed="true">对称偶极子</button>
+        <button id="switch-pcb" data-command="pcb" aria-pressed="false" title="打开四层贴片全波示例">PCB 天线</button>
+      </div>
+    </div>
+    <div class="controls">
+      <section class="wire-only">
+        <h3>中心馈电对称偶极子</h3>
+        <div class="sketch">
+          <svg viewBox="0 0 260 96" aria-label="对称偶极子总长示意图">
+            <path d="M21 36H124M136 36H239" stroke="var(--blue)" stroke-width="10"/>
+            <g stroke="var(--blue)" fill="var(--panel)" stroke-width="1.5">
+              <path d="M124 36v12M136 36v12"/><circle cx="124" cy="49" r="2.3"/><circle cx="136" cy="49" r="2.3"/>
+            </g>
+            <path d="M21 46v29M239 46v29M21 69h61M178 69h61M27 65l-6 4 6 4m206 0 6-4-6-4" fill="none" stroke="var(--muted)"/>
+            <text x="130" y="74" id="dimension" text-anchor="middle"></text>
+          </svg>
+        </div>
+        <label>总长度<span><input id="length_mm" type="number" step="any" min="0" required>mm</span></label>
+        <label>导线半径<span><input id="radius_mm" type="number" step="any" min="0" required>mm</span></label>
+        <label>参考阻抗<span><input id="z0_ohm" type="number" min="1" max="1000" step="any" required>Ω</span></label>
+        <dl>
+          <dt>介质环境</dt><dd>自由空间</dd>
+          <dt>导体材质</dt><dd>理想导体（PEC）</dd>
+        </dl>
+      </section>
+      <section class="pcb-only">
+        <h3>介质基板<small id="size"></small></h3>
+        <label>基板厚度<span><input id="thickness_mm" type="number" step="any" min="0" required>mm</span></label>
+        <label title="从顶层铜面到参考地的距离">参考面深度<span><input id="reference_depth_mm" type="number" step="any" min="0" required>mm</span></label>
+        <label>相对介电常数<span><input id="er" type="number" step="any" min="1" required>εᵣ</span></label>
+        <label>损耗角正切<span><input id="loss_tangent" type="number" step="any" min="0" required>tan δ</span></label>
+        <div id="core-info" class="material-info" hidden>芯板介质<output></output></div>
+        <div id="process-info" class="material-info" hidden>制造参数<output></output></div>
+        <button id="stack-open" data-icon="stack" aria-haspopup="dialog">叠层与环境<small id="layer-count"></small></button>
+      </section>
+      <section class="pcb-only">
+        <div class="feed-editors">
+          <h3>馈电与装配</h3>
+          <button id="coax-open" aria-haspopup="dialog" aria-controls="coax">同轴馈线</button>
+          <button id="components-open" aria-haspopup="dialog" aria-controls="components">贴片 · 0</button>
+        </div>
+        <label>馈电方式
+          <select id="port-mode" title="激励从顶层铜到参考面。选择有限宽度时，沿 X 方向分布。">
+            <option value="point">点源</option>
+            <option value="width">有限宽度</option>
+          </select>
+        </label>
+        <label title="沿 X 轴分布，0.1 至 10 mm，宽度范围内必须同时覆盖顶层铜和参考面">端口宽度<span><input id="port_width_mm" type="number" min="0.1" max="10" step="any" placeholder="—" required>mm</span></label>
+        <label>参考阻抗<span><input id="port-z0" type="number" step="any" min="0" required>Ω</span></label>
+        <label>目标频率<span><input id="port-target" type="number" step="any" min="0" required>MHz</span></label>
+      </section>
+      <section>
+        <h3>频率扫描</h3>
+        <label>起始频率<span><input id="start_mhz" type="number" min="1" max="100000" step="any" required>MHz</span></label>
+        <label>终止频率<span><input id="stop_mhz" type="number" min="1" max="100000" step="any" required>MHz</span></label>
+        <label>采样点数<span><input id="points" type="number" min="3" max="501" step="1" required>点</span></label>
+      </section>
+      <section class="pcb-only">
+        <label>网格精度
+          <select id="mesh" title="超精细网格需要更多计算时间和内存">
+            <option value="preview">预览</option>
+            <option value="standard">标准</option>
+            <option value="fine">精细</option>
+            <option value="ultra">超精细</option>
+          </select>
+        </label>
+        <div class="mesh-actions">
+          <button id="precision-open" class="secondary" data-icon="settings" aria-haspopup="dialog" aria-controls="precision">精度分析</button>
+          <button id="converge" class="secondary" data-command="converge" data-icon="grid"><span>检查网格收敛</span></button>
+        </div>
+        <button id="pcb-restore" data-command="restore" data-icon="reset">恢复贴片示例</button>
+      </section>
+      <section class="wire-only">
+        <h3>长度调谐</h3>
+        <label>目标频率<span><input id="target_mhz" type="number" min="1" max="100000" step="any" required>MHz</span></label>
+        <button data-command="tune" class="secondary" data-icon="target" title="只调整总长，使目标频点输入电抗趋近于零">自动调谐</button>
+      </section>
+    </div>
+  </aside>
+  <main id="results">
+    <section class="far pcb-only">
+      <h2 id="pcb-views">
+        <span class="selector" role="group" aria-label="基板与目标频点场">
+          <button id="view-board" aria-pressed="true">基板</button>
+          <button id="view-far" aria-pressed="false" disabled>3D 远场</button>
+          <button id="view-near" aria-pressed="false" disabled>近场</button>
+        </span>
+        <output id="pcb-badge"></output>
+        <span class="layer-picker"><i></i><select id="copper-layer" aria-label="显示铜层"></select></span>
+        <span class="selector" role="group" aria-label="模型缩放">
+          <button id="zoom-top" aria-pressed="true">天线区域</button>
+          <button id="zoom-full" aria-pressed="false">整板</button>
+        </span>
+        <output id="field-status" role="status" hidden></output>
+        <span id="far-options" hidden>
+          <select id="far-metric" aria-label="三维方向图指标">
+            <option value="directivity_dbi">方向性</option>
+            <option value="gain_dbi">增益</option>
+            <option value="realized_gain_dbi">实现增益</option>
+          </select>
+          <button id="far-reset" data-icon="reset">重置视角</button>
+        </span>
+        <span id="near-options" hidden>
+          <select id="near-kind" aria-label="场类型">
+            <option value="e_v_m">电场 |E|</option>
+            <option value="h_a_m">磁场 |H|</option>
+            <option value="j_a_m">表面电流 |Jₛ|</option>
+          </select>
+          <select id="near-plane" aria-label="观察层"></select>
+        </span>
+      </h2>
+      <div class="viewport">
+        <canvas id="pcb-pattern" hidden></canvas>
+        <canvas id="near-field" hidden tabindex="0" aria-label="水平切片热图，移动指针或按方向键查看采样点"></canvas>
+        <canvas id="board" aria-label="PCB 俯视图，包括基板、可见铜层、过孔、集总端口和环境体投影"></canvas></div>
+    </section>
+    <section class="far wire-only">
+      <h2 data-icon="cube">远场方向图 <output id="badge"></output>
+        <button id="reset" data-icon="reset" title="重置旋转和缩放">重置视角</button>
+      </h2>
+      <div class="viewport"><canvas id="pattern" aria-label="三维归一化远场方向图，拖动旋转，滚轮缩放" tabindex="0"></canvas></div>
+    </section>
+    <section class="readings">
+      <h2 data-icon="target"><span id="readings-label">频点读数</span>
+        <button class="pcb-only" id="diagnostics-open" data-icon="grid" aria-haspopup="dialog" aria-controls="diagnostics"
+          title="查看各档网格的局部加密和亚网格窄缝处理情况" disabled>网格诊断</button>
+      </h2>
+      <div class="values" id="field-values" hidden>
+        <output id="field-frequency"></output>
+        <div>峰值方向性<output id="far-directivity"></output></div>
+        <div>峰值增益<output id="far-gain"></output></div>
+        <div>峰值实现增益<output id="far-realized"></output></div>
+        <div>辐射效率<output id="far-efficiency"></output></div>
+        <div>辐射功率 / 接受功率<output id="far-power"></output></div>
+        <div>探针读数<output id="near-value"></output></div>
+        <div>相对峰值<output id="near-db"></output></div>
+        <div>平面峰值<output id="near-peak"></output></div>
+        <div>探针坐标 X、Y<output id="near-xy"></output></div>
+        <div>观察层深度<output id="near-depth"></output></div>
+      </div>
+      <div class="values" id="point-values">
+        <output id="frequency"></output>
+        <div class="pcb-only" id="sim-row"><span id="sim-title">仿真 S₁₁</span><output id="sim"></output></div>
+        <div class="pcb-only" id="m-row"><span id="m-label"></span><output id="m-value"></output></div>
+        <div class="pcb-only"><span id="diff-label"></span><output id="diff-value"></output></div>
+        <div class="pcb-only"><span id="min-label"></span><output id="min-value"></output></div>
+        <div class="pcb-only"><span id="mae-label"></span><output id="mae-value"></output></div>
+        <div class="wire-only">峰值方向性<output id="directivity"></output></div>
+        <div class="wire-only">输入阻抗<output id="impedance"></output></div>
+        <div class="wire-only">电压驻波比<output id="vswr"></output></div>
+        <div class="wire-only">反射系数 S₁₁<output id="s11"></output></div>
+      </div>
+      <div class="values" id="feed-values" hidden>
+        <output id="feed-frequency"></output>
+        <div><span id="selected-label"></span><output id="feed-selected"></output></div>
+        <div>仪器端 S₁₁<output id="feed-connector"></output></div>
+        <div>板端 S₁₁<output id="feed-board"></output></div>
+        <div>同轴特性阻抗<output id="feed-zc"></output></div>
+        <div>全长单程延时<output id="feed-delay"></output></div>
+      </div>
+      <div class="values" id="mesh-values" hidden>
+        <output id="mesh-summary"></output>
+        <div><span>时域响应<small>时域衰减 ≠ 网格收敛</small></span><output id="temporal"></output></div>
+        <div>所选网格<output id="mesh-pair"></output></div>
+        <div><span>最低点频差<small id="limit-mhz"></small></span><output id="mesh-shift"></output></div>
+        <div><span>最大同频偏差<small id="limit-db"></small></span><output id="mesh-max"></output></div>
+        <div>平均绝对偏差<output id="mesh-mae"></output></div>
+      </div>
+    </section>
+    <section class="response">
+      <h2 data-icon="wave">S₁₁ 频率响应
+        <span class="selector pcb-only" role="group" aria-label="频响对照">
+          <button id="view-point" aria-pressed="true">频点读数</button>
+          <button id="view-feed" aria-pressed="false" hidden>端面对比</button>
+          <button id="view-mesh" aria-pressed="false" disabled>网格对比</button>
+        </span>
+        <span class="legend"><b></b><span id="sim-label">S₁₁</span>
+        <span id="coarse-label" hidden></span>
+        <span id="connector-label" hidden>仪器端</span>
+        <span id="board-label" hidden>板端</span>
+        <span id="measured" title="实测曲线在采样点之间按 dB 线性插值" hidden>板端实测</span><i></i>−10 dB 参考线</span></h2>
+      <div class="viewport"><canvas id="curve" tabindex="0" role="slider" aria-label="反射系数频响，单击、拖动或按左右方向键查看频点"></canvas></div>
+      <div class="pcb-only" id="pending-pcb" hidden>
+        <div id="adaptive-phase" hidden>自适应求解 <strong id="pass-number"></strong></div>
+        <progress id="progress" max="1" aria-label="全波求解进度"></progress>
+        <div id="adaptive-progress" hidden role="progressbar" aria-label="自适应求解总进度" aria-valuemin="0" aria-valuemax="100"></div>
+        <b id="progress-message"></b>
+        <span id="elapsed"></span>
+        <span id="adaptive-note" hidden>每次求解完成后检查复数 S₁₁，达到收敛条件后停止。</span>
+      </div>
+    </section>
+    <div id="cover"><span>正在加载工程…</span></div>
+  </main>
+  <footer>
+    <span id="state" role="status" aria-live="polite"></span>
+    <button class="pcb-only" id="acceptance-open" hidden aria-haspopup="dialog" aria-controls="precision"></button>
+    <button id="settle" hidden disabled data-command="settle" data-icon="clock" aria-describedby="settle-note"
+      title="沿用当前工程和激励，从头运行单档仿真。时窗最长为原来的 3 倍，计算可能较久。">延长时窗</button>
+    <span id="settle-note" hidden>从头重算 · 最长 3 倍时窗，耗时较长</span>
+    <button id="undo" hidden>撤销调谐</button>
+    <span class="divider"></span><span id="solver-name">细线矩量法</span>
+    <span id="detail"></span>
+    <span id="version">EMCraft</span>
+  </footer>
+  <dialog id="coax" class="feed-dialog" aria-labelledby="coax-title">
+    <form>
+      <div class="stack-header">
+        <h2 id="coax-title">同轴馈线</h2>
+        <button id="coax-close" aria-label="关闭同轴馈线" data-icon="close" type="button"></button>
+      </div>
+      <div class="stack-scroll">
+        <div class="selector" role="group" aria-label="馈线模型">
+          <button id="coax-direct" type="button" aria-pressed="true">板端直连</button>
+          <button id="coax-tem" type="button" aria-pressed="false">TEM 同轴</button>
+        </div>
+        <p id="direct-note">仪器参考面位于板端。仿真与导出均使用电路板端口的原始响应。</p>
+        <fieldset id="coax-fields" hidden disabled>
+          <div class="coax-diagram">
+            <div class="coax-labels"><span>板端</span><span>仪器端</span></div>
+            <div id="coax-line"><b></b><i><span>所选参考面</span></i></div>
+            <div class="coax-labels"><span id="coax-remaining"></span><span id="coax-removed"></span></div>
+          </div>
+          <div class="coax-dimensions">
+            <label>馈线长度<span><input name="length_mm" type="number" min="0" step="any" required>mm</span></label>
+            <label>从仪器端去嵌<span><input name="deembed_mm" type="number" min="0" step="any" required>mm</span></label>
+            <label>内导体直径<span><input name="inner_diameter_mm" type="number" min="0" step="any" required>mm</span></label>
+            <label>屏蔽层内径<span><input name="shield_inner_diameter_mm" type="number" min="0" step="any" required>mm</span></label>
+            <label>相对介电常数<span><input name="er" type="number" min="1" step="any" required>εᵣ</span></label>
+            <label>单位长度损耗<span><input name="loss_db_per_m" type="number" min="0" step="any" required>dB/m</span></label>
+          </div>
+          <p>仿真与导出使用所选参考面。去嵌 0 mm 时选仪器端，去嵌全长时选板端。</p>
+          <p>TEM 模式不含屏蔽层外表面的共模电流。只改同轴时可复用已有板端结果。</p>
+          <div class="vna">
+            <h3>VNA 实测去嵌<button id="deembed" type="button" data-icon="folder">选择 .s1p 并另存…</button></h3>
+            <p>使用上方参数和原文件的参考阻抗。结果另存为新文件，当前仿真不变。</p>
+            <output id="deembed-status" role="status">请选择含幅度和相位或实部和虚部的单端口 Touchstone 文件。</output>
+          </div>
+        </fieldset>
+      </div>
+      <div class="stack-footer">
+        <output id="coax-error" role="alert"></output>
+        <button id="coax-cancel" type="button">取消</button>
+        <button id="coax-apply" class="primary" type="submit">应用设置</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="components" class="feed-dialog" aria-labelledby="components-title">
+    <form>
+      <div class="stack-header">
+        <h2 id="components-title">贴片器件</h2>
+        <button id="components-close" aria-label="关闭贴片器件" data-icon="close" type="button"></button>
+      </div>
+      <div class="stack-scroll">
+        <h3>串联 RLC<button id="add-component" data-icon="add" type="button">新增贴片</button></h3>
+        <p>两个焊盘中心须位于同一铜层，沿 X 或 Y 轴对齐。坐标单位为 mm。</p>
+        <p>数值为 0 的元件省略，三项均为 0 时短接。应用装配变更后需要重新运行仿真。</p>
+        <div id="component-list"></div>
+      </div>
+      <div class="stack-footer">
+        <output id="components-error" role="alert"></output>
+        <button id="components-cancel" type="button">取消</button>
+        <button id="components-apply" class="primary" type="submit">应用设置</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="component">
+    <div class="component">
+      <div class="component-meta">
+        <input name="name" aria-label="器件名称" maxlength="64" placeholder="器件名" required>
+        <select name="depth_mm" aria-label="铜层"></select>
+        <select name="axis" aria-label="焊盘方向">
+          <option value="x">沿 X 轴</option><option value="y">沿 Y 轴</option>
+        </select>
+        <button type="button">移除</button>
+      </div>
+      <div class="component-pads">
+        <b>焊盘 A</b>
+        <label>X<input name="ax" aria-label="焊盘 A X" type="number" min="0" step="any" required></label>
+        <label>Y<input name="ay" aria-label="焊盘 A Y" type="number" min="0" step="any" required></label>
+        <b>焊盘 B</b>
+        <label>X<input name="bx" aria-label="焊盘 B X" type="number" min="0" step="any" required></label>
+        <label>Y<input name="by" aria-label="焊盘 B Y" type="number" min="0" step="any" required></label>
+      </div>
+      <div class="component-rlc">
+        <label>R<span><input name="r_ohm" max="1000000000" type="number" step="any" min="0" required>Ω</span></label>
+        <label>L<span><input name="l_nh" max="1000000" type="number" step="any" min="0" required>nH</span></label>
+        <label>C<span><input name="c_pf" max="1000000000" type="number" step="any" min="0" required>pF</span></label>
+      </div>
+    </div>
+  </template>
+  <dialog id="precision" aria-labelledby="precision-title">
+    <div class="stack-header">
+      <h2 id="precision-title">精度分析</h2>
+      <span id="precision-target"></span>
+      <button id="precision-close" type="button" data-icon="close" aria-label="关闭精度分析"></button>
+    </div>
+    <div class="selector" role="group" aria-label="精度分析视图">
+      <button id="precision-settings" aria-controls="precision-form">求解设置</button>
+      <button id="precision-reference" aria-controls="reference-panel">射频参考面</button>
+      <button id="precision-port" aria-controls="port-panel">端口与轮廓</button>
+      <button id="precision-iterations" aria-controls="iteration-panel">迭代记录</button>
+      <button id="precision-results" aria-controls="acceptance-panel">验收结果</button>
+    </div>
+    <div id="precision-pages">
+      <form id="precision-form" aria-labelledby="precision-settings" novalidate>
+        <h3>几何与馈电<small id="precision-origin"></small></h3>
+        <div class="precision-feature">
+          <label><input type="checkbox" name="conformal">共形处理</label>
+          在网格中保留铜边界的局部形状，减少阶梯近似带来的偏差。
+          <label><input type="checkbox" name="coupled_port">真实宽端口</label>
+          <span id="coupled-width"></span>
+        </div>
+        <hr>
+        <h3>场驱动自适应加密</h3>
+        <p>从当前网格开始，依据上一轮场分布局部加密。每次重算全频段响应和目标频点场。</p>
+        <div class="precision-limits">
+          <label>最多求解次数<span><input name="passes" type="number" min="2" max="6" step="1" required>次</span></label>
+          <label>每轴新增网格线上限<span><input name="refine_pct" type="number" min="1" max="20" step="any" required>%</span></label>
+          <label>复数 ΔS₁₁ 收敛阈值<span><input name="delta_s" type="number" min="0.001" max="0.1" step="any" required></span></label>
+        </div>
+        <p class="precision-note">相邻两次的全频段复数 S₁₁ 最大差用于判断收敛。精度验收单独检查七项指标。</p>
+        <hr>
+        <h3>验收工作频段<label><input type="checkbox" name="full_band">使用完整扫描范围</label></h3>
+        <div class="precision-band">
+          <label>起始频率<span><input name="band_start" type="number" step="any" required>MHz</span></label>
+          <label>终止频率<span><input name="band_stop" type="number" step="any" required>MHz</span></label>
+        </div>
+        <p id="precision-hint" class="precision-note">应用设置会更新工程。自适应求解会应用当前设置并启动多次计算，可随时停止。</p>
+      </form>
+      <section id="reference-panel" hidden aria-labelledby="precision-reference">
+        <h3>夹具去嵌</h3>
+        <p>使用已校准的双端口夹具数据，将仪器端单端口实测数据换算到被测件参考面。</p>
+        <div id="fixture-path" aria-label="端口 1 接仪器，端口 2 接被测件">
+          <b>仪器</b><span>端口 1<small>输入 · 仪器端 .s1p</small></span>
+          <b>夹具 · .s2p</b><span>端口 2<small>输出 · DUT 端 .s1p</small></span><b>被测件</b>
+        </div>
+        <h3>请按顺序选取文件</h3>
+        <p>先选择夹具 .s2p，再选择包含复数 S₁₁ 的 .s1p，最后另存去嵌结果。</p>
+        <div class="fixture-actions">
+          <button class="primary" id="fixture" data-icon="folder">选择文件并另存…</button>
+          <output id="fixture-status" role="status"></output>
+        </div>
+        <hr>
+        <p class="precision-note">该操作独立处理实测文件。工程、同轴模型和已算出的仿真结果保持不变。</p>
+      </section>
+      <section id="port-panel" hidden aria-labelledby="precision-port">
+        <h3>射频端口<small id="rf-plane"></small></h3>
+        <dl id="rf-values"></dl>
+        <h3>共形轮廓处理<small>X / Y / Z 对应三轴方向</small></h3>
+        <dl id="conformal-values"></dl>
+        <hr>
+        <p class="precision-note">端口与轮廓计数用于核查本次离散结果。完整精度结论请查看“验收结果”。</p>
+        <p class="precision-note">— 表示当前报告未提供对应测量量。</p>
+      </section>
+      <section id="iteration-panel" hidden aria-labelledby="precision-iterations">
+        <h3><span id="iteration-count"></span><small id="iteration-limit"></small></h3>
+        <div class="precision-banner" id="iteration-summary">
+          <b id="iteration-outcome"></b><span id="iteration-reason"></span>
+        </div>
+        <table aria-label="逐轮求解记录">
+          <thead><tr><th>轮次</th><th>网格尺寸</th><th>新增线 X/Y/Z</th><th>最大 |ΔS₁₁|</th><th>时域尾部</th><th>耗时</th></tr></thead>
+          <tbody id="iteration-rows"></tbody>
+        </table>
+        <p class="precision-note">每次比较使用相同扫描频率。第一轮建立基准，随后根据上一轮电磁场分布加密。</p>
+        <p class="precision-note">此处只反映迭代过程，完整验收请查看“验收结果”。</p>
+      </section>
+      <section id="acceptance-panel" hidden aria-labelledby="precision-results">
+        <div class="precision-banner" id="acceptance-summary" role="status">
+          <b id="acceptance-outcome"></b><span id="acceptance-reason"></span>
+          <strong id="acceptance-totals"></strong>
+        </div>
+        <div id="acceptance-context">
+          <span id="acceptance-band"></span><span id="acceptance-target"></span><span id="acceptance-source"></span>
+        </div>
+        <table aria-label="七项精度验收">
+          <thead><tr><th>指标</th><th>偏差</th><th>限值</th><th>状态</th></tr></thead>
+          <tbody id="acceptance-rows"></tbody>
+        </table>
+        <p class="precision-note" id="acceptance-notes"></p>
+      </section>
+    </div>
+    <div class="stack-footer">
+      <button id="precision-reset" data-icon="reset">恢复默认</button>
+      <output id="precision-error" role="alert"></output>
+      <span id="assessment-info" hidden>对照文件只用于验收，不参与求解。</span>
+      <button id="precision-cancel">取消</button>
+      <button id="precision-apply" type="submit" form="precision-form">应用设置</button>
+      <button id="adaptive" class="primary" data-icon="run">自适应求解</button>
+      <button id="assess" class="primary" data-icon="folder" hidden>载入对照…</button>
+    </div>
+  </dialog>
+  <dialog id="diagnostics" aria-labelledby="diagnostics-title">
+    <div class="stack-header">
+      <h2 id="diagnostics-title">网格诊断</h2>
+      <button id="diagnostics-close" type="button" data-icon="close" aria-label="关闭网格诊断"></button>
+    </div>
+    <div class="diagnostics-body">
+      <div id="diagnostics-banner">
+        <b id="diagnostics-status"></b>
+        <span id="diagnostics-time"></span>
+      </div>
+      <table id="diagnostics-table" aria-label="各档网格离散化结果">
+        <thead><tr>
+          <th scope="col">离散化指标</th>
+          <th scope="col" id="diagnostics-coarse"></th>
+          <th scope="col" id="diagnostics-fine"></th>
+        </tr></thead>
+        <tbody>
+          <tr data-geometry="pass"><th scope="row">几何检查</th></tr>
+          <tr data-geometry="max_edge_error_mm"><th scope="row">最大边缘误差 / mm</th></tr>
+          <tr data-geometry="rms_edge_error_mm"><th scope="row">边缘均方根误差 / mm</th></tr>
+          <tr data-geometry="disconnected"><th scope="row">断开铜区</th></tr>
+          <tr data-geometry="shared_nodes"><th scope="row">共用节点</th></tr>
+          <tr data-geometry="missing"><th scope="row">丢失铜区</th></tr>
+          <tr data-metric="grid"><th scope="row">网格尺寸</th></tr>
+          <tr data-metric="xy_pitch_mm"><th scope="row">目标平面步距 / mm</th></tr>
+          <tr data-metric="min_cell_mm"><th scope="row">实际最小步距 X、Y / mm</th></tr>
+          <tr data-metric="refinement_passes"><th scope="row">面内加密轮数</th></tr>
+          <tr data-metric="refined_lines"><th scope="row">局部加密新增锚线数</th></tr>
+          <tr data-metric="slot_edges"><th scope="row">亚网格保留的窄缝截线数</th></tr>
+          <tr data-metric="reopened_gaps"><th scope="row">其中从闭合恢复的截线数</th></tr>
+          <tr data-metric="compensated_edges"><th scope="row">其中已补偿电容的截线数</th></tr>
+          <tr data-metric="unresolved_gaps"><th scope="row">仍被合并的窄缝截线数</th></tr>
+          <tr data-metric="collapsed_spans"><th scope="row">被合并的铜区截线数</th></tr>
+          <tr data-metric="subcell_vias"><th scope="row">用单边近似的过孔数</th></tr>
+          <tr data-metric="port_edges"><th scope="row">端口采样边数</th></tr>
+          <tr data-metric="tail_db"><th scope="row">端口尾部幅度 / dB</th></tr>
+        </tbody>
+      </table>
+      <p id="geometry-checks" hidden></p>
+      <p id="geometry-note"></p>
+      <p>面内加密会自动收紧目标步距，最多两轮。非均匀网格的实际最小步距沿 X、Y 两个方向分别列出。</p>
+      <p><strong>同一截线可同时恢复窄缝并补偿电容。两项计数可能重叠，不能相加。</strong></p>
+      <p>一条缝隙可跨多条截线。收敛检查另看时域衰减、最低点频差和同频偏差。</p>
+      <p id="diagnostics-missing">— 表示报告未提供此项。</p>
+    </div>
+  </dialog>
+  <dialog id="stack" aria-labelledby="stack-title">
+    <form id="stack-form">
+      <div class="stack-header">
+        <h2 id="stack-title">叠层与环境</h2>
+        <button id="stack-close" aria-label="关闭" data-icon="close" type="button"></button>
+      </div>
+      <div class="stack-scroll">
+        <div class="selector" role="group" aria-label="叠层设置">
+          <button id="stack-layout" type="button" aria-pressed="true">铜层与环境</button>
+          <button id="stack-materials" type="button" aria-pressed="false">材料与阻焊</button>
+        </div>
+        <div id="layout-panel">
+          <h3>铜层结构<small>从基板顶面向下计量</small></h3>
+          <table>
+            <thead><tr><th>导体</th><th>深度 / mm</th><th>几何</th><th>显示</th></tr></thead>
+            <tbody id="layer-rows"></tbody>
+          </table>
+          <div id="stack-details"></div>
+          <h3>外部环境
+            <button id="add-dielectric" data-icon="add" type="button">新增介质</button>
+            <button id="add-pec" data-icon="add" type="button">新增金属</button>
+          </h3>
+          <p>长方体坐标单位为 mm。基板顶面为 Z = 0，向上为正。环境体之间不可重叠。</p>
+          <div id="environments"></div>
+        </div>
+        <div id="materials-panel" hidden>
+          <h3>介质叠层<output id="laminate-total"></output>
+            <button type="button" id="add-lamina" data-icon="add">新增介质层</button>
+          </h3>
+          <div class="lamina headings">
+            <span>介质名称</span><span>厚度 / mm</span><span>相对介电常数</span><span>损耗角正切</span>
+          </div>
+          <div id="laminates"></div>
+          <p>各层厚度之和须等于基板厚度。移除全部介质层后，使用工作台中的均匀基板参数。</p>
+          <div class="copper-row" id="copper">
+            <label><input type="checkbox" id="use-copper">有限电导率铜层</label>
+            <label>铜厚 / µm<input name="thickness_um" type="number" step="any" min="0.1" max="500" required></label>
+            <label>电导率 / S/m<input name="conductivity_s_m" type="number" step="any" min="1000" max="100000000" required></label>
+          </div>
+          <p>所有铜层使用相同参数。关闭后按理想导体计算。</p>
+          <h3 class="mask-title">阻焊层<small>独立于基板厚度</small></h3>
+          <div class="mask-row"><span></span><span>厚度 / µm</span><span>相对介电常数</span><span>损耗角正切</span></div>
+          <div class="mask-row" id="top_mask">
+            <label><input type="checkbox" id="use-top_mask">顶面阻焊</label>
+            <input name="thickness_um" aria-label="顶面阻焊厚度" type="number" step="any" min="0.1" max="200" required>
+            <input name="er" aria-label="顶面阻焊相对介电常数" type="number" step="any" min="1" max="25" required>
+            <input name="loss_tangent" aria-label="顶面阻焊损耗角正切" type="number" step="any" min="0" max="0.25" required>
+          </div>
+          <div class="mask-row" id="bottom_mask">
+            <label><input type="checkbox" id="use-bottom_mask">底面阻焊</label>
+            <input name="thickness_um" aria-label="底面阻焊厚度" type="number" step="any" min="0.1" max="200" required>
+            <input name="er" aria-label="底面阻焊相对介电常数" type="number" step="any" min="1" max="25" required>
+            <input name="loss_tangent" aria-label="底面阻焊损耗角正切" type="number" step="any" min="0" max="0.25" required>
+          </div>
+        </div>
+      </div>
+      <div class="stack-footer">
+        <output id="stack-error" role="alert"></output>
+        <button type="button" id="stack-cancel">取消</button>
+        <button type="submit" id="stack-apply" class="primary">应用设置</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="lamina">
+    <div class="lamina">
+      <input name="name" aria-label="介质名称" required>
+      <input name="thickness_mm" aria-label="厚度 / mm" type="number" step="any" min="0" required>
+      <input name="er" aria-label="相对介电常数" type="number" step="any" min="1" max="25" required>
+      <input name="loss_tangent" aria-label="损耗角正切" type="number" step="any" min="0" max="0.25" required>
+      <button type="button">移除</button>
+    </div>
+  </template>
+  <template id="environment">
+    <div class="environment">
+      <div class="environment-actions">
+        <input name="name" aria-label="环境体名称" placeholder="名称" required>
+        <select name="kind" aria-label="环境体材料">
+          <option value="dielectric">介质</option>
+          <option value="pec">理想金属</option>
+        </select>
+        <button type="button">移除</button>
+      </div>
+      <label>X 最小<input type="number" name="xmin" step="any" min="-300" max="600" required></label>
+      <label>Y 最小<input type="number" name="ymin" step="any" min="-300" max="600" required></label>
+      <label>Z 最小<input type="number" name="zmin" step="any" min="-300" max="600" required></label>
+      <label>X 最大<input type="number" name="xmax" step="any" min="-300" max="600" required></label>
+      <label>Y 最大<input type="number" name="ymax" step="any" min="-300" max="600" required></label>
+      <label>Z 最大<input type="number" name="zmax" step="any" min="-300" max="600" required></label>
+      <label>εᵣ<input type="number" name="er" min="1" max="25" step="any" required></label>
+      <label>tan δ<input type="number" name="loss_tangent" min="0" max="0.25" step="any" required></label>
+    </div>
+  </template>
+</body>
+</html>

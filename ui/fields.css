@@ -1,0 +1,87 @@
+/* Target-frequency fields share the PCB viewport; the sweep remains independent. */
+#fields {border:1px solid var(--blue-border);background:var(--soft);color:var(--accent);padding:0 14px}
+#fields:hover:not(:disabled) {background:var(--hover);border-color:var(--accent)}
+#fields .icon {color:inherit}
+#pcb-views {min-width:0}
+#pcb-views .selector {flex:none}
+#pcb-views .selector button {padding:0 13px}
+#pcb-views #pcb-badge {margin-left:0;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#field-status {font-size:13px;font-weight:500;color:var(--accent);padding:4px 8px;
+  white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#field-status.warn {background:var(--caution);color:var(--warn);border-radius:5px}
+#far-options,#near-options {margin-left:auto;display:flex;align-items:center;gap:10px}
+#pcb-views select,#far-reset {font-size:13px;height:31px}
+#far-options select {min-width:110px}
+#far-reset {color:var(--sub);padding:0 7px}
+#near-options select {width:134px;text-overflow:ellipsis}
+#near-field {cursor:crosshair}
+#field-frequency {align-self:center;color:var(--accent);font-size:clamp(21px,1.9vw,27px)}
+#field-frequency small {font-size:15px;color:inherit}
+#far-directivity,#near-value {color:var(--accent)}
+#field-values output:is(#near-xy,#far-power) {font-size:clamp(14px,1.18vw,18px)}
+#field-values[data-view="far"]>div:has([id^=near-]),#field-values[data-view="near"]>div:has([id^=far-]) {display:none}
+#field-values>div {min-width:0}
+#field-values output {overflow:hidden;text-overflow:ellipsis;min-width:0}
+#field-values>div.selected output {color:var(--accent)}
+#field-values[data-view=far] div:not(.selected) #far-directivity {color:var(--ink)}
+@media(max-width:1300px) {
+  #pcb-views .selector button {padding-inline:6px}
+  #pcb-views .layer-picker {min-width:114px}
+  #near-options select {width:112px}
+  #near-options,#far-options {gap:6px}
+  #field-status {font-size:12px;padding:4px 5px}
+}
+@media(max-width:1160px) {
+  #fields {padding:0 8px;gap:4px}
+  #pcb-views {gap:5px}
+  #pcb-views .selector {grid-auto-columns:auto}
+  #pcb-views .selector button {padding-inline:7px}
+  #pcb-views select,#far-reset {font-size:12px}
+  #near-options select {width:106px;padding-inline:5px}
+  #far-options select {min-width:86px}
+  #far-reset {gap:3px;padding:0 3px}
+}
+@media(max-width:1060px) {
+  #fields .icon,#far-reset .icon {display:none}
+  #pcb-views .selector button {padding-inline:5px}
+  #field-status {font-size:11px}
+  #pcb-views .layer-picker {min-width:112px}
+  #pcb-views #pcb-badge {padding-inline:4px}
+  #near-options select {width:98px}
+}
+
+/* Material settings live with the read-only copper stack and editable environment. */
+.material-info {display:flex;align-items:center;color:var(--sub);height:32px}
+.material-info output {margin-left:auto;width:60%;font-size:13px;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stack,#diagnostics {width:min(820px,94vw)}
+#stack .selector {margin-bottom:22px}
+#stack .selector button {height:26px}
+#materials-panel #laminate-total {font-size:13px;font-weight:500;color:var(--accent)}
+#materials-panel #laminate-total.warn {color:var(--warn)}
+#add-lamina {margin-left:auto}
+#materials-panel p {margin:12px 0 0;line-height:1.6}
+#materials-panel input[type=number],#materials-panel input[name=name] {
+  height:30px;border:1px solid var(--line);background:var(--panel);border-radius:5px;padding-inline:9px;font-size:13px}
+#materials-panel input:focus {border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
+#materials-panel input:disabled {color:var(--sub);background:var(--bg)}
+#materials-panel label {justify-content:flex-start;gap:10px;white-space:nowrap}
+#materials-panel label:has(input[type=checkbox]) {font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+#materials-panel input[type=checkbox] {width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.lamina,.mask-row,.copper-row {display:grid;align-items:center;gap:14px;color:var(--sub);font-size:13px}
+.lamina {grid-template-columns:1.3fr 1fr 1fr 1fr 72px;padding:5px 9px}
+.lamina.headings {height:31px;background:var(--bg);border-radius:3px;margin-bottom:3px}
+.lamina button {height:30px;padding:0 7px;font-size:13px;color:var(--danger);justify-self:end}
+.copper-row {grid-template-columns:1.1fr .9fr 1.25fr;margin-top:19px;padding-top:17px;border-top:1px solid var(--line);
+  gap:28px;padding-right:10px}
+#materials-panel .mask-title {margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+#materials-panel .mask-title small {margin-left:12px}
+.mask-row {grid-template-columns:1.15fr 1fr 1fr 1fr;gap:26px;margin-bottom:13px;padding-right:10px}
+#diagnostics-table [data-geometry=pass] td {font:600 13px -apple-system,"PingFang SC",sans-serif;color:var(--accent)}
+#diagnostics-table [data-geometry=pass] td.unresolved,#diagnostics #geometry-checks.warn {color:var(--warn)}
+#diagnostics #geometry-checks {font-weight:600;color:var(--accent)}
+#diagnostics-table:has([data-geometry]:not([hidden])) :is(td,th) {height:clamp(23px,calc((94vh - 326px)/20),32px)}
+#diagnostics-table thead {position:sticky;top:0}
+@media(max-height:899px) {.material-info {height:30px}}
+@media(max-height:820px) {.material-info {height:28px}}
+@media(max-height:743px) {.material-info {height:26px}}

@@ -1,0 +1,1 @@
+{"format":"emcraft/1","name":"开路微带线 · 直线","model":"pcb_fdtd","substrate":{"width_mm":16,"height_mm":16,"thickness_mm":1.0,"reference_depth_mm":1.0,"er":4.2,"loss_tangent":0.02},"top_mm":[[2,7,14,9]],"bottom_mm":[[0,0,16,16]],"shorts_mm":[],"port_mm":[3,8],"mesh":"fine","z0_ohm":50,"start_mhz":6000,"stop_mhz":10000,"points":81,"target_mhz":8000,"port_width_mm":0.6}

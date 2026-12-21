@@ -1,0 +1,3638 @@
+{
+  "patch": [
+    {
+      "grid": [
+        102,
+        103,
+        50
+      ],
+      "steps": 9984,
+      "tail_db": -67.8185310242722,
+      "target_db": -1.7094898013652415,
+      "minimum_mhz": 7400.0,
+      "minimum_db": -10.309049414068012,
+      "gain_dbi": 4.908544882948065,
+      "efficiency_pct": 72.2351436784589,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.09083933453209232,
+        "residual_pct": 0.151973819204152,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.09083933453209232
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 3.854374773818829e-07,
+      "converged": false,
+      "checks": {
+        "patch": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "存在多个低谷，未确认同一模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.4259088243346944
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "unverified",
+              "unit": "",
+              "value": null
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.005368271965662252
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 0.1198924204094709
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.15509756263671617
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.151973819204152
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 7400.00 与 7500.00 MHz 相差 1.33%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · patch",
+          "status": "unverified",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        106,
+        107,
+        51
+      ],
+      "steps": 15744,
+      "tail_db": -67.61899143049536,
+      "target_db": -1.921729001323416,
+      "minimum_mhz": 7450.0,
+      "minimum_db": -10.220627930719008,
+      "gain_dbi": 4.930402701454523,
+      "efficiency_pct": 72.53780341268593,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.09851512668733327,
+        "residual_pct": 0.089234191674191,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.09851512668733327
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 3.436692703221671e-07,
+      "converged": false,
+      "checks": {
+        "patch": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "存在多个低谷，未确认同一模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.22015893260931607
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.07446999500572721
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.027226090472120212
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 0.42255215463650586
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.11027191558541068
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.089234191674191
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 7450.00 与 7500.00 MHz 相差 0.67%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · patch",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        110,
+        111,
+        52
+      ],
+      "steps": 19776,
+      "tail_db": -67.43168030227433,
+      "target_db": -2.02450991797488,
+      "minimum_mhz": 7450.0,
+      "minimum_db": -10.159971417916127,
+      "gain_dbi": 4.937318861882808,
+      "efficiency_pct": 72.63463232874504,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.1021292521983453,
+        "residual_pct": 0.045000467790737984,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.1021292521983453
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 4.188770042392202e-07,
+      "converged": false,
+      "checks": {
+        "patch": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "存在多个低谷，未确认同一模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.13479659596274357
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.02821954559966241
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.03414225090040546
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 0.5193810706956157
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.09804654660735394
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.045000467790737984
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 7450.00 与 7500.00 MHz 相差 0.67%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · patch",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        114,
+        115,
+        53
+      ],
+      "steps": 29376,
+      "tail_db": -66.52412161048204,
+      "target_db": -2.0598395753965475,
+      "minimum_mhz": 7450.0,
+      "minimum_db": -10.044013126638195,
+      "gain_dbi": 4.938630750325369,
+      "efficiency_pct": 72.70737879856748,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.1031706356912506,
+        "residual_pct": 0.024559939944917595,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.1031706356912506
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 2.4864341828114484e-07,
+      "converged": true,
+      "checks": {
+        "patch": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "存在多个低谷，未确认同一模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.10381549326073815
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "pass",
+              "unit": "",
+              "value": 0.011400467416734861
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.03545413934296615
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 0.5921275405180495
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.08631471769287885
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.024559939944917595
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 7450.00 与 7500.00 MHz 相差 0.67%，仅作描述，未匹配模态。"
+          ],
+          "numerical_checks": true,
+          "reference": "openEMS 0.37.0 · patch",
+          "status": "unverified",
+          "target_mhz": 8000.0
+        }
+      }
+    }
+  ],
+  "pifa": [
+    {
+      "grid": [
+        108,
+        105,
+        50
+      ],
+      "steps": 11136,
+      "tail_db": -69.25884572205288,
+      "target_db": -0.9668832347397691,
+      "minimum_mhz": 8900.0,
+      "minimum_db": -14.939362645837846,
+      "gain_dbi": 4.016249761180109,
+      "efficiency_pct": 56.08585874862462,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.0877808855066944,
+        "residual_pct": 0.0661249192576693,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.0877808855066944
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 1.2480217877538827e-07,
+      "converged": false,
+      "checks": {
+        "pifa": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.6563054864552517
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "unverified",
+              "unit": "",
+              "value": null
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.25185508606905405
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 2.8523477393882715
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.20665215612437168
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.0661249192576693
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 8900.00 与 8950.00 MHz 相差 0.56%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · pifa",
+          "status": "unverified",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        112,
+        109,
+        51
+      ],
+      "steps": 16320,
+      "tail_db": -66.17318549638681,
+      "target_db": -0.8983270087076017,
+      "minimum_mhz": 8950.0,
+      "minimum_db": -14.617849317140958,
+      "gain_dbi": 4.025564864518946,
+      "efficiency_pct": 56.35496005525093,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.08175956658626207,
+        "residual_pct": 0.11027608840877393,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.08175956658626207
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 1.5470265841556435e-07,
+      "converged": false,
+      "checks": {
+        "pifa": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.3122060505558179
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.12878711536415693
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.26117018940789105
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 3.1214490460145825
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.1339806087463612
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.11027608840877393
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 8950.00 与 8950.00 MHz 相差 0.00%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · pifa",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        116,
+        113,
+        52
+      ],
+      "steps": 21120,
+      "tail_db": -66.40624883643557,
+      "target_db": -0.890909214776538,
+      "minimum_mhz": 8950.0,
+      "minimum_db": -14.704219215326354,
+      "gain_dbi": 4.029247309035467,
+      "efficiency_pct": 56.45765561129759,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.08096101645978185,
+        "residual_pct": 0.1103482480834653,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.08096101645978185
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 6.338796999721465e-08,
+      "converged": false,
+      "checks": {
+        "pifa": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.25244727874713696
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.022799580599401802
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.26485263392441194
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 3.2241446020612443
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.11088294418152018
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.1103482480834653
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 8950.00 与 8950.00 MHz 相差 0.00%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · pifa",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        120,
+        117,
+        53
+      ],
+      "steps": 25728,
+      "tail_db": -66.5089288795256,
+      "target_db": -0.8821211221798299,
+      "minimum_mhz": 8950.0,
+      "minimum_db": -14.777255137563737,
+      "gain_dbi": 4.029367297398821,
+      "efficiency_pct": 56.52253782001161,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.08008099412096853,
+        "residual_pct": 0.08829885945485444,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.08008099412096853
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 2.099371838106239e-08,
+      "converged": false,
+      "checks": {
+        "pifa": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.19929789696575478
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.020059927589069916
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.2649726222877655
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 3.289026810775262
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.08668075841597261
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.08829885945485444
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 8950.00 与 8950.00 MHz 相差 0.00%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · pifa",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        125,
+        121,
+        54
+      ],
+      "steps": 33216,
+      "tail_db": -66.7096114440147,
+      "target_db": -0.8543938210377597,
+      "minimum_mhz": 8950.0,
+      "minimum_db": -14.489483526064493,
+      "gain_dbi": 4.032671400711129,
+      "efficiency_pct": 56.629952252518784,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.07757639335435704,
+        "residual_pct": 0.068505771257762,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.07757639335435704
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 1.1129571794672969e-07,
+      "converged": false,
+      "checks": {
+        "pifa": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.058674008160869075
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.059068888015867314
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.26827672560007354
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 3.396441243282439
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.060927989084371165
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.068505771257762
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 8950.00 与 8950.00 MHz 相差 0.00%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · pifa",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        130,
+        126,
+        55
+      ],
+      "steps": 45120,
+      "tail_db": -66.75643245046686,
+      "target_db": -0.8500207466507693,
+      "minimum_mhz": 8950.0,
+      "minimum_db": -14.377911579970895,
+      "gain_dbi": 4.032255688260096,
+      "efficiency_pct": 56.636678745683575,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.07718705144520899,
+        "residual_pct": 0.05842521676209537,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.07718705144520899
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 2.1305608236423773e-08,
+      "converged": true,
+      "checks": {
+        "pifa": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.054598823122249014
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "pass",
+              "unit": "",
+              "value": 0.010028172433066475
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.26786101314904087
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 3.40316773644723
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.05706007389623103
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.05842521676209537
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 8950.00 与 8950.00 MHz 相差 0.00%，仅作描述，未匹配模态。"
+          ],
+          "numerical_checks": true,
+          "reference": "openEMS 0.37.0 · pifa",
+          "status": "unverified",
+          "target_mhz": 8000.0
+        }
+      }
+    }
+  ],
+  "slot": [
+    {
+      "grid": [
+        113,
+        113,
+        50
+      ],
+      "steps": 35955,
+      "tail_db": -121.85421566809097,
+      "target_db": -0.6866761547482081,
+      "minimum_mhz": 8300.0,
+      "minimum_db": -2.7536336320838517,
+      "gain_dbi": 1.9999354994308958,
+      "efficiency_pct": 45.956347047319106,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.07899350803111183,
+        "residual_pct": 0.029786984253875094,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.07899350803111183
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 2.369335823040154e-08,
+      "converged": false,
+      "checks": {
+        "slot": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "存在多个低谷，未确认同一模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.11620049870365466
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "unverified",
+              "unit": "",
+              "value": null
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "fail",
+              "unit": "dB",
+              "value": 0.6984429065244424
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "fail",
+              "unit": "个百分点",
+              "value": 5.701748981488464
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 2.0026835401398864
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.029786984253875094
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 8300.00 与 8400.00 MHz 相差 1.19%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · slot",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        117,
+        117,
+        51
+      ],
+      "steps": 56565,
+      "tail_db": -121.64964282847455,
+      "target_db": -0.5672492814753683,
+      "minimum_mhz": 8350.0,
+      "minimum_db": -2.7468731984640957,
+      "gain_dbi": 1.7330782852857536,
+      "efficiency_pct": 44.23571181070097,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.06824757798438891,
+        "residual_pct": 0.026286155044321798,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.06824757798438891
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 1.7850722797689647e-07,
+      "converged": false,
+      "checks": {
+        "slot": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "存在多个低谷，未确认同一模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.05888934946817604
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.055115408783669856
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.4315856923793002
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 3.9811137448703278
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.2620464810398814
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.026286155044321798
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 8350.00 与 8400.00 MHz 相差 0.60%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · slot",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        121,
+        121,
+        52
+      ],
+      "steps": 71907,
+      "tail_db": -121.7684396098452,
+      "target_db": -0.5313071679934174,
+      "minimum_mhz": 8400.0,
+      "minimum_db": -2.749651756189695,
+      "gain_dbi": 1.6243048049542208,
+      "efficiency_pct": 43.552797115308195,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.06497030220959024,
+        "residual_pct": 0.025253649859846183,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.06497030220959024
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 5.1193243674907424e-08,
+      "converged": true,
+      "checks": {
+        "slot": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "存在多个低谷，未确认同一模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.04638779219102571
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "pass",
+              "unit": "",
+              "value": 0.019743291708560873
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.32281221204776744
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 3.298199049477553
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.6026564151545346
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.025253649859846183
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 8400.00 与 8400.00 MHz 相差 0.00%，仅作描述，未匹配模态。"
+          ],
+          "numerical_checks": true,
+          "reference": "openEMS 0.37.0 · slot",
+          "status": "unverified",
+          "target_mhz": 8000.0
+        }
+      }
+    }
+  ],
+  "meander": [
+    {
+      "grid": [
+        115,
+        118,
+        50
+      ],
+      "steps": 9600,
+      "tail_db": -68.16251792757471,
+      "target_db": -2.134611705512812,
+      "minimum_mhz": 6550.0,
+      "minimum_db": -6.782574617936205,
+      "gain_dbi": 3.8024547776170357,
+      "efficiency_pct": 55.413408980552376,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.17298237647714743,
+        "residual_pct": 0.03789273678944758,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.17298237647714743
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 9.194409260414892e-08,
+      "converged": false,
+      "checks": {
+        "meander": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.1417373917242534
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "unverified",
+              "unit": "",
+              "value": null
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.05457361198198285
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 0.5344820397669068
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.28696790143441775
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.03789273678944758
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 6550.00 与 6550.00 MHz 相差 0.00%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · meander",
+          "status": "unverified",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        119,
+        123,
+        51
+      ],
+      "steps": 13056,
+      "tail_db": -67.55483432599472,
+      "target_db": -2.1693350121875112,
+      "minimum_mhz": 6600.0,
+      "minimum_db": -6.779121035944567,
+      "gain_dbi": 3.897285455589539,
+      "efficiency_pct": 56.73036729886095,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.17008583227475113,
+        "residual_pct": 0.009591666565305763,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.17008583227475113
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 3.901254538358566e-08,
+      "converged": false,
+      "checks": {
+        "meander": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.1753820353229909
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.14425150451617394
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.1494042899544863
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 1.8514403580754788
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.11632194043770613
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.009591666565305763
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 6600.00 与 6550.00 MHz 相差 0.76%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · meander",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        124,
+        128,
+        52
+      ],
+      "steps": 17472,
+      "tail_db": -67.26248781489842,
+      "target_db": -2.1672648294105796,
+      "minimum_mhz": 6600.0,
+      "minimum_db": -6.806077903588964,
+      "gain_dbi": 3.9134394342243164,
+      "efficiency_pct": 56.976372130060845,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.169076712678397,
+        "residual_pct": 0.011420333174807288,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.169076712678397
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 2.475777326869636e-08,
+      "converged": false,
+      "checks": {
+        "meander": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.19096968457343513
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.036510047950604016
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.1655582685892636
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 2.0974451892753763
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.1608314386154074
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.011420333174807288
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 6600.00 与 6550.00 MHz 相差 0.76%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · meander",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        129,
+        133,
+        53
+      ],
+      "steps": 19008,
+      "tail_db": -67.3915859109297,
+      "target_db": -2.183515977792639,
+      "minimum_mhz": 6600.0,
+      "minimum_db": -6.787031451772409,
+      "gain_dbi": 3.9270632337851468,
+      "efficiency_pct": 57.23812039805385,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.16900131900874094,
+        "residual_pct": 0.0071312122984487514,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.16900131900874094
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 1.2799845245914565e-07,
+      "converged": false,
+      "checks": {
+        "meander": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.19913157558929448
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.020353360012230554
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.17918206815009396
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 2.3591934572683826
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.2067992290264175
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.0071312122984487514
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 6600.00 与 6550.00 MHz 相差 0.76%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · meander",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        134,
+        138,
+        54
+      ],
+      "steps": 21312,
+      "tail_db": -67.15291974506086,
+      "target_db": -2.2028113059596657,
+      "minimum_mhz": 6600.0,
+      "minimum_db": -6.784097626931553,
+      "gain_dbi": 3.972962080155196,
+      "efficiency_pct": 57.90658425536557,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.16751721656987154,
+        "residual_pct": 0.014286801219742535,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.16751721656987154
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 8.162491373782637e-08,
+      "converged": false,
+      "checks": {
+        "meander": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.24710143461746142
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.07179174173457727
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.22508091452014334
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 3.027657314580104
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.3555482538893017
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.014286801219742535
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 6600.00 与 6550.00 MHz 相差 0.76%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · meander",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        139,
+        144,
+        55
+      ],
+      "steps": 21312,
+      "tail_db": -67.17595127718943,
+      "target_db": -2.2065856145898826,
+      "minimum_mhz": 6600.0,
+      "minimum_db": -6.767997786915304,
+      "gain_dbi": 3.9780996313022876,
+      "efficiency_pct": 57.98518885931387,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.16742419696491806,
+        "residual_pct": 0.014246606608290925,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.16742419696491806
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 1.1099110422290777e-08,
+      "converged": true,
+      "checks": {
+        "meander": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.2529867286382963
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "pass",
+              "unit": "",
+              "value": 0.00878441006266012
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.2302184656672348
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 3.1062619185284035
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.3797595543817944
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.014246606608290925
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 6600.00 与 6550.00 MHz 相差 0.76%，仅作描述，未匹配模态。"
+          ],
+          "numerical_checks": true,
+          "reference": "openEMS 0.37.0 · meander",
+          "status": "unverified",
+          "target_mhz": 8000.0
+        }
+      }
+    }
+  ],
+  "strip": [
+    {
+      "grid": [
+        103,
+        99,
+        50
+      ],
+      "steps": 4992,
+      "tail_db": -81.81382322476617,
+      "target_db": -0.9810127855207752,
+      "minimum_mhz": 6950.0,
+      "minimum_db": -1.1480500836032281,
+      "gain_dbi": 1.8631226569276362,
+      "efficiency_pct": 33.504608297813846,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.13442574438006852,
+        "residual_pct": 0.010984303467799904,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.13442574438006852
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 1.5209278444725232e-08,
+      "converged": false,
+      "checks": {
+        "strip": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.08566943712994743
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "unverified",
+              "unit": "",
+              "value": null
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.1864125610921772
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 1.281961945176775
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.17994060049127225
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.010984303467799904
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 6950.00 与 7200.00 MHz 相差 3.47%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · strip",
+          "status": "unverified",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        107,
+        102,
+        51
+      ],
+      "steps": 7488,
+      "tail_db": -82.01850578577401,
+      "target_db": -0.9936163455339946,
+      "minimum_mhz": 7000.0,
+      "minimum_db": -1.1294530466118007,
+      "gain_dbi": 1.9359984443681078,
+      "efficiency_pct": 34.16382037007069,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.13460983296747317,
+        "residual_pct": 0.013372589100661523,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.13460983296747317
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 4.266012316141336e-08,
+      "converged": false,
+      "checks": {
+        "strip": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.06906728791306771
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.06901392045277735
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.2592883485326487
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 1.9411740174336174
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.0968451372295705
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.013372589100661523
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 7000.00 与 7200.00 MHz 相差 2.78%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · strip",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        111,
+        106,
+        52
+      ],
+      "steps": 9792,
+      "tail_db": -83.36931584085482,
+      "target_db": -0.9981906074141654,
+      "minimum_mhz": 7050.0,
+      "minimum_db": -1.1229130118469053,
+      "gain_dbi": 1.9601072043792058,
+      "efficiency_pct": 34.393748874188674,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.13468833070712244,
+        "residual_pct": 0.013656293268315016,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.13468833070712244
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 4.622211606339543e-08,
+      "converged": false,
+      "checks": {
+        "strip": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.0632769695530161
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.026720898083565894
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.2833971085437468
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 2.171102521551603
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.06665633120299749
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.013656293268315016
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 7050.00 与 7200.00 MHz 相差 2.08%，仅作描述，未匹配模态。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "openEMS 0.37.0 · strip",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        115,
+        110,
+        53
+      ],
+      "steps": 9792,
+      "tail_db": -83.5394628080314,
+      "target_db": -0.9990294239246094,
+      "minimum_mhz": 7050.0,
+      "minimum_db": -1.120909659726386,
+      "gain_dbi": 1.9631498500520472,
+      "efficiency_pct": 34.4460727960529,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.1346813799783343,
+        "residual_pct": 0.013701365245999908,
+        "sheet_edges_w": 0.0,
+        "volume_w": 0.1346813799783343
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 0,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 2.568191549375391e-08,
+      "converged": true,
+      "checks": {
+        "strip": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "参考未确认匹配模态。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 81 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.06209216060523878
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "pass",
+              "unit": "",
+              "value": 0.006157217572938658
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "pass",
+              "unit": "dB",
+              "value": 0.2864397542165882
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "pass",
+              "unit": "个百分点",
+              "value": 2.223426443415832
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.04475078210696653
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.013701365245999908
+            }
+          ],
+          "kind": "simulation",
+          "matched_measurement": false,
+          "notes": [
+            "跨求解器数值对照，不构成实测验收。",
+            "实物、端口或装配条件尚未确认一致。",
+            "最低点 7050.00 与 7200.00 MHz 相差 2.08%，仅作描述，未匹配模态。"
+          ],
+          "numerical_checks": true,
+          "reference": "openEMS 0.37.0 · strip",
+          "status": "unverified",
+          "target_mhz": 8000.0
+        }
+      }
+    }
+  ],
+  "laminated": [
+    {
+      "grid": [
+        81,
+        79,
+        39
+      ],
+      "steps": 6336,
+      "tail_db": -66.87519801737227,
+      "target_db": -1.2152678799518903,
+      "minimum_mhz": 7100.0,
+      "minimum_db": -15.828120855173196,
+      "gain_dbi": 4.675820837157022,
+      "efficiency_pct": 69.57432136360362,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.07433107009645634,
+        "residual_pct": 0.027320071670449465,
+        "sheet_edges_w": 0.004995811683538229,
+        "volume_w": 0.06933525841291811
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 248,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 8.80202066349734e-08,
+      "converged": false,
+      "checks": {
+        "internal": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "未提供覆盖整个扫频的同模态参考。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 0 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "unverified",
+              "unit": "dB",
+              "value": null
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "unverified",
+              "unit": "",
+              "value": null
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "unverified",
+              "unit": "dB",
+              "value": null
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "unverified",
+              "unit": "个百分点",
+              "value": null
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.027320071670449465
+            }
+          ],
+          "kind": "none",
+          "matched_measurement": false,
+          "notes": [
+            "缺少外部对照，仅做内部数值检查。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "无外部对照",
+          "status": "unverified",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        84,
+        82,
+        40
+      ],
+      "steps": 9600,
+      "tail_db": -67.09708657496736,
+      "target_db": -1.3809642903354988,
+      "minimum_mhz": 7150.0,
+      "minimum_db": -15.790033599172768,
+      "gain_dbi": 4.728712125991688,
+      "efficiency_pct": 70.18406923070654,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.08098048053108879,
+        "residual_pct": 0.08542410983761821,
+        "sheet_edges_w": 0.005204200761397734,
+        "volume_w": 0.07577627976969106
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 272,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 1.0835269490077219e-07,
+      "converged": false,
+      "checks": {
+        "internal": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "未提供覆盖整个扫频的同模态参考。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 0 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "unverified",
+              "unit": "dB",
+              "value": null
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.10924984513957035
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "unverified",
+              "unit": "dB",
+              "value": null
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "unverified",
+              "unit": "个百分点",
+              "value": null
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.08542410983761821
+            }
+          ],
+          "kind": "none",
+          "matched_measurement": false,
+          "notes": [
+            "缺少外部对照，仅做内部数值检查。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "无外部对照",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        87,
+        85,
+        41
+      ],
+      "steps": 12288,
+      "tail_db": -66.2309705074865,
+      "target_db": -1.4975315903038269,
+      "minimum_mhz": 7200.0,
+      "minimum_db": -16.337221788398825,
+      "gain_dbi": 4.753846623499328,
+      "efficiency_pct": 70.55379746662106,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.08546609517408967,
+        "residual_pct": 0.14204006462651286,
+        "sheet_edges_w": 0.005377060024947657,
+        "volume_w": 0.08008903514914201
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 286,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 4.66717787632268e-08,
+      "converged": false,
+      "checks": {
+        "internal": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "未提供覆盖整个扫频的同模态参考。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 0 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "unverified",
+              "unit": "dB",
+              "value": null
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.061880593222697296
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "unverified",
+              "unit": "dB",
+              "value": null
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "unverified",
+              "unit": "个百分点",
+              "value": null
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.14204006462651286
+            }
+          ],
+          "kind": "none",
+          "matched_measurement": false,
+          "notes": [
+            "缺少外部对照，仅做内部数值检查。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "无外部对照",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        90,
+        88,
+        42
+      ],
+      "steps": 13824,
+      "tail_db": -66.05262722076178,
+      "target_db": -1.601267503659392,
+      "minimum_mhz": 7250.0,
+      "minimum_db": -16.375055575506796,
+      "gain_dbi": 4.780855478920829,
+      "efficiency_pct": 70.89231949158749,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.08933964645877347,
+        "residual_pct": 0.13619107214417156,
+        "sheet_edges_w": 0.00550519243291837,
+        "volume_w": 0.0838344540258551
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 306,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 3.382481525017372e-08,
+      "converged": false,
+      "checks": {
+        "internal": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "未提供覆盖整个扫频的同模态参考。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 0 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "unverified",
+              "unit": "dB",
+              "value": null
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "fail",
+              "unit": "",
+              "value": 0.05257555303472732
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "unverified",
+              "unit": "dB",
+              "value": null
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "unverified",
+              "unit": "个百分点",
+              "value": null
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.13619107214417156
+            }
+          ],
+          "kind": "none",
+          "matched_measurement": false,
+          "notes": [
+            "缺少外部对照，仅做内部数值检查。",
+            "相邻网格尚未通过完整收敛检查。"
+          ],
+          "numerical_checks": false,
+          "reference": "无外部对照",
+          "status": "fail",
+          "target_mhz": 8000.0
+        }
+      }
+    },
+    {
+      "grid": [
+        93,
+        91,
+        43
+      ],
+      "steps": 13824,
+      "tail_db": -66.11491639919481,
+      "target_db": -1.6260909074616299,
+      "minimum_mhz": 7250.0,
+      "minimum_db": -16.485877574567223,
+      "gain_dbi": 4.779965630497482,
+      "efficiency_pct": 70.85640612879436,
+      "balance": {
+        "components_w": 0.0,
+        "dissipated_w": 0.09062313492802918,
+        "residual_pct": 0.12681312670345535,
+        "sheet_edges_w": 0.005950426022581837,
+        "volume_w": 0.08467270890544734
+      },
+      "geometry": {
+        "disconnected": 0,
+        "max_edge_error_mm": 0.0,
+        "missing": 0,
+        "pass": true,
+        "rms_edge_error_mm": 0.0,
+        "shared_nodes": 0,
+        "unresolved_gaps": 0
+      },
+      "conformal": {
+        "cut_edges_xyz": [
+          0,
+          0,
+          0
+        ],
+        "foil_width_edges": 326,
+        "max_covered_length_mm": 0.0,
+        "min_open_fraction": 1.0,
+        "retained_pec_edges": 0,
+        "slot_edges": 0,
+        "trimmed_edges": 0
+      },
+      "independent_delta": 1.0538712681831187e-07,
+      "converged": true,
+      "checks": {
+        "internal": {
+          "band_mhz": [
+            6000.0,
+            10000.0
+          ],
+          "items": [
+            {
+              "detail": "未提供覆盖整个扫频的同模态参考。",
+              "id": "frequency",
+              "label": "匹配谷值频率偏差",
+              "limit": 1.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "工作带内 0 点，板端幅度同频比较。",
+              "id": "s11",
+              "label": "工作带 S₁₁ 平均绝对误差",
+              "limit": 1.5,
+              "status": "unverified",
+              "unit": "dB",
+              "value": null
+            },
+            {
+              "detail": "全扫频复数反射系数之差的模，按板端计算。",
+              "id": "delta_s",
+              "label": "相邻网格最大 |ΔS₁₁|",
+              "limit": 0.02,
+              "status": "pass",
+              "unit": "",
+              "value": 0.011026744849261548
+            },
+            {
+              "detail": "按接受功率归一，排除输入失配。",
+              "id": "gain",
+              "label": "峰值增益偏差",
+              "limit": 0.5,
+              "status": "unverified",
+              "unit": "dB",
+              "value": null
+            },
+            {
+              "detail": "辐射功率除以板端接受功率。",
+              "id": "efficiency",
+              "label": "辐射效率绝对误差",
+              "limit": 5.0,
+              "status": "unverified",
+              "unit": "个百分点",
+              "value": null
+            },
+            {
+              "detail": "按立体角加权的归一化线性功率差。",
+              "id": "pattern",
+              "label": "方向图均方根误差",
+              "limit": 3.0,
+              "status": "unverified",
+              "unit": "%",
+              "value": null
+            },
+            {
+              "detail": "端口接受功率扣除辐射、体积、面铜和支路耗散后的残差。",
+              "id": "balance",
+              "label": "功率平衡误差",
+              "limit": 1.0,
+              "status": "pass",
+              "unit": "%",
+              "value": 0.12681312670345535
+            }
+          ],
+          "kind": "none",
+          "matched_measurement": false,
+          "notes": [
+            "缺少外部对照，仅做内部数值检查。"
+          ],
+          "numerical_checks": true,
+          "reference": "无外部对照",
+          "status": "unverified",
+          "target_mhz": 8000.0
+        }
+      }
+    }
+  ]
+}

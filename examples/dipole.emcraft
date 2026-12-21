@@ -1,0 +1,12 @@
+{
+  "format": "emcraft/1",
+  "name": "2.45 GHz 对称偶极子",
+  "model": "free_space_pec_dipole",
+  "length_mm": 58.4,
+  "radius_mm": 0.25,
+  "z0_ohm": 50.0,
+  "start_mhz": 2200.0,
+  "stop_mhz": 2700.0,
+  "points": 101,
+  "target_mhz": 2450.0
+}

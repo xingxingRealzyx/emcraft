@@ -1,0 +1,30 @@
+{
+  "format": "emcraft/1",
+  "model": "pcb_fdtd",
+  "name": "矩形贴片 · 三段介质与双面阻焊",
+  "substrate": {
+    "width_mm": 16, "height_mm": 16, "thickness_mm": 1,
+    "reference_depth_mm": 1, "er": 4.2, "loss_tangent": 0.02
+  },
+  "fabrication": {
+    "dielectrics": [
+      {"name": "上半固化片", "thickness_mm": 0.25, "er": 4.1, "loss_tangent": 0.018},
+      {"name": "芯板", "thickness_mm": 0.50, "er": 4.5, "loss_tangent": 0.020},
+      {"name": "下半固化片", "thickness_mm": 0.25, "er": 4.1, "loss_tangent": 0.018}
+    ],
+    "copper": {"thickness_um": 35, "conductivity_s_m": 58000000},
+    "top_mask": {"thickness_um": 15, "er": 3.5, "loss_tangent": 0.030},
+    "bottom_mask": {"thickness_um": 15, "er": 3.5, "loss_tangent": 0.030}
+  },
+  "top_mm": [[3.5,2.5,12.5,13.5]],
+  "bottom_mm": [[0,0,16,16]],
+  "shorts_mm": [],
+  "port_mm": [6,8],
+  "port_width_mm": 0.8,
+  "mesh": "standard",
+  "z0_ohm": 50,
+  "start_mhz": 6000,
+  "stop_mhz": 10000,
+  "points": 81,
+  "target_mhz": 8000
+}
