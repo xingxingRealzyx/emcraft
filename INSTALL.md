@@ -1,6 +1,6 @@
 # EMCraft · macOS installation / macOS 安装
 
-**Apple silicon · macOS 13+** · [Releases](https://github.com/xingxingRealzyx/emcraft-public/releases) · [Build from source](https://github.com/xingxingRealzyx/emcraft-public/blob/main/README.en.md) · [源码构建](https://github.com/xingxingRealzyx/emcraft-public/blob/main/README.md)
+**Apple silicon · macOS 13+** · [Releases](https://github.com/xingxingRealzyx/emcraft/releases) · [Build from source](https://github.com/xingxingRealzyx/emcraft/blob/main/README.en.md) · [源码构建](https://github.com/xingxingRealzyx/emcraft/blob/main/README.md)
 
 Use the public preview for Apple silicon Macs. Windows and Intel Mac installers are not included in this release. If the assets below are unavailable, follow the source build guide.
 
@@ -22,6 +22,10 @@ shasum -a 256 -c SHA256SUMS
 Expect `OK` for the ZIP. To verify the GitHub Actions build attestation, use a signed-in GitHub CLI with attestation support. Stop if a check fails.
 
 ZIP 应显示 `OK`。还可使用已登录且支持构建证明的 GitHub CLI 复核发布来源。校验失败请停止安装。
+
+The build attestation for v0.7.0-preview.1 records the former repository name. Use `emcraft-public` in both flags for that release.
+
+**仅适用于 v0.7.0-preview.1**。该版本的构建证明记录了改名前的仓库名，校验时下方两个参数都保留 `emcraft-public`。
 
 ```sh
 gh attestation verify EMCraft-0.7.0-preview.1-macos-arm64.zip \

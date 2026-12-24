@@ -23,7 +23,7 @@ mkdir -p "$pkg"/{bin,examples}
 # Keep the signed product separate from build tools, caches and user data.
 cp LICENSE THIRD_PARTY_NOTICES.md INSTALL.md "$pkg/"
 cp -R third-party "$pkg/"
-printf '%s %s\nhttps://github.com/xingxingRealzyx/emcraft-public/tree/%s\n' \
+printf '%s %s\nhttps://github.com/xingxingRealzyx/emcraft/tree/%s\n' \
   "$name" "$version" "$(git rev-parse HEAD)" > "$pkg/SOURCE.txt"
 cp examples/dipole.emcraft "$pkg/examples/"
 bash app/build.sh

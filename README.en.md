@@ -1,6 +1,6 @@
 # EMCraft
 
-[简体中文](README.md) · [Install](INSTALL.md) · [Contribute](CONTRIBUTING.md) · [Website](https://pcbcraft.ai/en/) · [Releases](https://github.com/xingxingRealzyx/emcraft-public/releases)
+[简体中文](README.md) · [Install](INSTALL.md) · [Contribute](CONTRIBUTING.md) · [Website](https://pcbcraft.ai/en/) · [Releases](https://github.com/xingxingRealzyx/emcraft/releases)
 
 EMCraft is a local antenna design tool. A thin-wire method of moments models a center-fed dipole in free space. A separate 3D finite-difference time-domain (FDTD) solver handles single-port PCB structures on a Mac with Metal. The macOS workbench and CLI use the same Rust engine.
 
@@ -11,8 +11,8 @@ EMCraft is a local antenna design tool. A thin-wire method of moments models a c
 See the [installation guide](INSTALL.md) for the Apple silicon preview. To build from source, use Git, Cargo and Rust 1.88 or newer. On macOS, also install the Xcode command-line tools. The first build downloads locked dependencies. This example uses the CPU and requires no external solver or private model library.
 
 ```sh
-git clone https://github.com/xingxingRealzyx/emcraft-public.git
-cd emcraft-public
+git clone https://github.com/xingxingRealzyx/emcraft.git
+cd emcraft
 cargo build --release --locked
 target/release/emcraft solve examples/dipole.emcraft > target/sweep.json
 target/release/emcraft s1p examples/dipole.emcraft > target/dipole.s1p
@@ -59,8 +59,8 @@ The [numerical regression set](tests/professional/README.md) includes six projec
 
 ## Development and licensing
 
-The `main` branch of [this public repository](https://github.com/xingxingRealzyx/emcraft-public) is the development branch for EMCraft. See [Contributing](CONTRIBUTING.md) for test commands and the review process. Use a small, redistributable example in public reports. Keep private projects, restricted supplier data and credentials out of issues and pull requests.
+The `main` branch of [this public repository](https://github.com/xingxingRealzyx/emcraft) is the development branch for EMCraft. See [Contributing](CONTRIBUTING.md) for test commands and the review process. Use a small, redistributable example in public reports. Keep private projects, restricted supplier data and credentials out of issues and pull requests.
 
 Original code is released under [GNU GPL version 3 only](LICENSE) (`GPL-3.0-only`), without warranty. Dependencies and third-party assets retain their own terms. See the [third-party notices](THIRD_PARTY_NOTICES.md). Separately obtained part libraries, models and datasets are outside this license.
 
-[PCBCraft](https://github.com/xingxingRealzyx/pcbcraft-public) · [CircuitCraft](https://github.com/xingxingRealzyx/circuitcraft) · [ArrayCraft](https://github.com/xingxingRealzyx/arraycraft)
+[PCBCraft](https://github.com/xingxingRealzyx/pcbcraft) · [CircuitCraft](https://github.com/xingxingRealzyx/circuitcraft) · [ArrayCraft](https://github.com/xingxingRealzyx/arraycraft)
