@@ -1,8 +1,8 @@
 # EMCraft
 
-[English](README.en.md) · [安装与校验](INSTALL.md) · [GitHub Releases](https://github.com/xingxingRealzyx/emcraft-public/releases) · [贡献指南](CONTRIBUTING.md)
+[English](README.en.md) · [安装与校验](INSTALL.md) · [GitHub Releases](https://github.com/xingxingRealzyx/emcraft/releases) · [贡献指南](CONTRIBUTING.md)
 
-[GPL-3.0-only](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md) · [官网](https://pcbcraft.ai/) · [PCBCraft](https://github.com/xingxingRealzyx/pcbcraft-public) · [CircuitCraft](https://github.com/xingxingRealzyx/circuitcraft) · [ArrayCraft](https://github.com/xingxingRealzyx/arraycraft)
+[GPL-3.0-only](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md) · [官网](https://pcbcraft.ai/) · [PCBCraft](https://github.com/xingxingRealzyx/pcbcraft) · [CircuitCraft](https://github.com/xingxingRealzyx/circuitcraft) · [ArrayCraft](https://github.com/xingxingRealzyx/arraycraft)
 
 EMCraft 是独立的天线仿真应用。macOS 工作台与命令行共用本地求解器，可以离线使用。所有文件保存在用户选定的位置。首次启动自动计算 [2.45 GHz 对称偶极子示例](examples/dipole.emcraft)。
 
@@ -11,8 +11,8 @@ EMCraft 是独立的天线仿真应用。macOS 工作台与命令行共用本地
 使用 Git、Rust 1.88 或更高版本和平台编译工具，macOS 需 Xcode 命令行工具。本仓库的 `main` 是公开开发主线。首次构建会下载依赖，下面的示例无需访问私有器件库。Apple 芯片 Mac 可按[安装指南](INSTALL.md)使用公开预览包。
 
 ```sh
-git clone https://github.com/xingxingRealzyx/emcraft-public.git
-cd emcraft-public
+git clone https://github.com/xingxingRealzyx/emcraft.git
+cd emcraft
 cargo build --release --locked
 target/release/emcraft solve examples/dipole.emcraft > target/sweep.json
 target/release/emcraft s1p examples/dipole.emcraft > target/dipole.s1p
